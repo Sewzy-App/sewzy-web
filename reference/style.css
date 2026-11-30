@@ -65,19 +65,26 @@ a.badge:hover { background: var(--purple); border-color: var(--purple); }
 .hero-panel figcaption, .look figcaption { font-size: 14px; color: var(--muted); }
 .hero-panel figcaption { position: absolute; left: 18px; bottom: 14px; color: var(--ink); background: var(--white); padding: 4px 10px; }
 
-/* ---------- Feature index ---------- */
-.features { padding-top: 40px; padding-bottom: 90px; }
-.sec-head { display: grid; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--ink); }
+/* ---------- Feature cards: a horizontal swipe ---------- */
+.features { padding-top: 40px; padding-bottom: 80px; }
+.sec-head { display: grid; gap: 12px; padding-bottom: 24px; }
+.sec-head::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 0; border-bottom: 1px solid var(--ink); }
 .sec-head h2 { font-size: clamp(34px, 4.8vw, 60px); line-height: 0.95; letter-spacing: -0.05em; }
 .sec-head p { margin: 0; color: var(--muted); max-width: 26em; }
-.index { display: grid; gap: 48px; }
-.rows { list-style: none; margin: 0; padding: 0; }
-.row { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; row-gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-.idx { font-size: 14px; color: var(--muted); padding-top: 8px; font-variant-numeric: tabular-nums; }
-.row h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; }
-.row p { margin: 8px 0 0; font-size: 17px; color: var(--muted); max-width: 30em; }
-.row-phone { grid-column: 2; width: 170px; }
-.viewer { display: none; }
+.hs-sticky { position: relative; }
+.hs-sticky .sec-head { width: 100%; }
+.hs-track {
+  list-style: none; margin: 0 auto; max-width: none; padding: 32px 24px 12px; display: flex; gap: 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none;
+}
+.hs-track::-webkit-scrollbar { display: none; }
+.card { flex: none; width: min(78vw, 330px); scroll-snap-align: start; }
+.card-shot { display: grid; place-items: center; background: var(--lilac); aspect-ratio: 4 / 5; overflow: hidden; }
+.card-shot .device { width: 62%; transform: translateY(14%); }
+.card .idx { display: block; margin-top: 18px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card h3 { margin-top: 6px; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.1; }
+.card p { margin: 8px 0 0; font-size: 17px; color: var(--muted); }
+.hs-progress { display: none; }
 
 /* ---------- Lookbook strip ---------- */
 .look { background: var(--lilac); padding: 64px 0 52px; overflow: hidden; }
@@ -173,59 +180,32 @@ html { scrollbar-color: var(--purple) var(--lilac); }
   .hero-foot { grid-template-columns: 1fr; }
   .hero-panel { aspect-ratio: auto; min-height: 560px; }
 
-  /* index: list on the left, a sticky phone on the right */
-  .index { grid-template-columns: 1fr 400px; gap: 64px; align-items: start; }
-  .row { grid-template-columns: 60px 1fr; }
-  .row-phone { display: none; }
-  .viewer { display: block; position: sticky; top: 60px; height: 600px; margin-top: 26px; background: var(--lilac); perspective: 1400px; overflow: hidden; }
-  .vphone { position: absolute; left: 50%; top: 50%; width: 236px; margin: -255px 0 0 -118px; }
-  .vphone:not(.v1) { opacity: 0; }
 }
 @media (max-width: 759px) {
   .scrolltape { right: 2px; }
   .scrolltape .cm { padding: 3px 6px; font-size: 10px !important; }
 }
 
-/* ---------- Scroll animations (Framer style), where the browser supports scroll timelines ---------- */
-/* phones: each feature's phone flips up in 3D as it scrolls into view */
-@supports (animation-timeline: view()) {
-  .row { perspective: 1200px; }
-  .row-phone { animation: flip-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; transform-origin: 50% 100%; }
-  @keyframes flip-in { from { opacity: 0; transform: rotateX(55deg) rotateY(-25deg) translateY(60px) scale(.9); } to { opacity: 1; transform: none; } }
-}
-/* desktop: rows are tall; as each row passes the middle, the sticky phone spins to its screen */
+/* ---------- Desktop: the section holds still and the cards slide sideways as you scroll down ---------- */
 @media (min-width: 1000px) {
-  @supports (timeline-scope: --a) and (animation-timeline: view()) {
-    .index { timeline-scope: --r1, --r2, --r3, --r4, --r5, --r6, --r7, --r8, --r9, --r10; }
-    .row { min-height: 62vh; align-content: center; }
-    .r1 { view-timeline-name: --r1; } .r2 { view-timeline-name: --r2; } .r3 { view-timeline-name: --r3; } .r4 { view-timeline-name: --r4; } .r5 { view-timeline-name: --r5; }
-    .r6 { view-timeline-name: --r6; } .r7 { view-timeline-name: --r7; } .r8 { view-timeline-name: --r8; } .r9 { view-timeline-name: --r9; } .r10 { view-timeline-name: --r10; }
-    .vphone { opacity: 0; animation: spin-3d linear both; animation-range: cover 0% cover 100%; }
-    .v1 { animation-timeline: --r1; } .v2 { animation-timeline: --r2; } .v3 { animation-timeline: --r3; } .v4 { animation-timeline: --r4; } .v5 { animation-timeline: --r5; }
-    .v6 { animation-timeline: --r6; } .v7 { animation-timeline: --r7; } .v8 { animation-timeline: --r8; } .v9 { animation-timeline: --r9; } .v10 { animation-timeline: --r10; }
-    @keyframes spin-3d {
-      0%, 18%  { opacity: 0; transform: translateY(80px) rotateY(-90deg) rotateX(12deg) scale(.88); }
-      38%, 62% { opacity: 1; transform: none; }
-      82%, 100% { opacity: 0; transform: translateY(-80px) rotateY(90deg) rotateX(-8deg) scale(.88); }
-    }
-    .vphone { backface-visibility: hidden; }
-    /* the row being shown reads darker, the rest fade back */
-    .row h3, .row p, .idx { animation: row-on linear both; animation-timeline: view(); animation-range: cover 20% cover 80%; }
-    @keyframes row-on { 0%, 100% { opacity: .28; } 35%, 65% { opacity: 1; } }
-    .row h3 { color: var(--ink); }
-  }
-  /* browsers without scroll timelines: point at a row to see its screen */
-  @supports not (timeline-scope: --a) {
-    .row:hover { background: var(--mist); }
-    .vphone { transition: opacity .25s ease; }
-    .index:has(.r2:hover) .v1, .index:has(.r3:hover) .v1, .index:has(.r4:hover) .v1, .index:has(.r5:hover) .v1, .index:has(.r6:hover) .v1,
-    .index:has(.r7:hover) .v1, .index:has(.r8:hover) .v1, .index:has(.r9:hover) .v1, .index:has(.r10:hover) .v1 { opacity: 0; }
-    .index:has(.r2:hover) .v2, .index:has(.r3:hover) .v3, .index:has(.r4:hover) .v4, .index:has(.r5:hover) .v5, .index:has(.r6:hover) .v6,
-    .index:has(.r7:hover) .v7, .index:has(.r8:hover) .v8, .index:has(.r9:hover) .v9, .index:has(.r10:hover) .v10 { opacity: 1; }
+  @supports (animation-timeline: view()) {
+    .hs { height: 340vh; view-timeline-name: --hs; }
+    .hs-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+    .hs-track { overflow: visible; width: max-content; padding: 30px 24px 0; margin: 0; scroll-snap-type: none;
+      animation: slide-x linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
+    @keyframes slide-x { from { transform: translateX(max(0px, calc((100vw - 1280px) / 2))); } to { transform: translateX(calc(-100% + 100vw - max(0px, calc((100vw - 1280px) / 2)))); } }
+    .card { width: 340px; }
+    .card-shot { aspect-ratio: 5 / 5.4; }
+    .hs-progress { display: block; position: relative; height: 2px; margin: 34px auto 0; width: min(1232px, calc(100vw - 48px)); background: var(--line); }
+    .hs-progress span { position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: grow-x linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
+    @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .row-phone, .vphone, .row h3, .row p, .idx { animation: none !important; transition: none !important; }
+  .hs { height: auto !important; }
+  .hs-sticky { position: relative !important; height: auto !important; }
+  .hs-track { animation: none !important; overflow-x: auto !important; width: auto !important; scroll-snap-type: x mandatory !important; }
+  .hs-progress { display: none !important; }
 }

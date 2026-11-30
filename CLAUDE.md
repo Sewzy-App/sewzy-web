@@ -20,7 +20,7 @@ The `index.html`, `privacy.html` and `style.css` in this folder are the **old si
    - the `screens/` folder
    - the `fonts/` folder
 2. Keep the existing `icon.svg` (the real app icon).
-3. Delete any old font files from `fonts/` (fraunces, bricolage). Open all three pages at 390 px and 1280 px wide, compare them with `reference/*.png`, scroll each page, and hover the feature rows on desktop.
+3. Delete any old font files from `fonts/` (fraunces, bricolage). Open all three pages at 390 px and 1280 px wide, compare them with `reference/*.png`, scroll each page, and and check that the feature cards slide sideways as you scroll on desktop and swipe on a phone.
 4. Commit as "Website: redesign".
 
 If any of these files go missing later, copy them from `reference/` again.
@@ -75,20 +75,21 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
 | ink | `#16131F` | text, Google Play badge, footer, strong rules |
 | muted | `#6B6578` | secondary text |
 | line | `#E6E1EE` | thin rules between rows |
-| purple | `#6A3FB5` | the hovered feature title, pull quote, scroll bar |
-| lilac | `#EEE7FA` | the "studio wall" behind phones: hero panel, index viewer, lookbook band, story panel |
-| mist | `#F7F4FC` | hover background of index rows |
+| purple | `#6A3FB5` | links, pull quote, scroll bar |
+| lilac | `#EEE7FA` | the "studio wall" behind phones: hero panel, feature cards, story panel |
+| mist | `#F7F4FC` | scroll bar track |
 
 - **No shadows.** Phone frames are flat: dark frame, 1.5 px inner edge, punch-hole camera.
 - **No rounded cards.** The structure comes from 1 px rules: ink under the nav, the hero text and section heads; line colour between rows.
-- **Motion:** one signature scroll animation, like a Framer site, plus the scroll tag. All CSS.
-  - **Phones:** each feature's phone flips up in 3D as it scrolls into view (`animation-timeline: view()`, from `rotateX(55deg) rotateY(-25deg)` to flat).
-  - **Desktop (1000 px and up, where `timeline-scope` is supported):**
-    - Each feature row is at least 62vh tall and names its own view timeline (`--r1` … `--r10`, collected with `timeline-scope` on `.index`).
-    - The sticky lilac viewer holds 10 phones on top of each other. Phone N runs `spin-3d` on timeline `--rN`: it turns in from `rotateY(-90deg)`, sits flat while its row is in the middle, then turns out to `rotateY(90deg)`, with `backface-visibility: hidden`. Only one phone shows at a time.
-    - The row in the middle reads at full strength, and the rest fade to 28%.
-  - **Browsers without scroll timelines:** hovering a row shows its screen instead (`:has()`).
-  - With reduced motion, all animations are off.
+- **Motion:** one signature scroll effect, the **horizontal swipe**, plus the scroll tag. All CSS. **No 3D:** the owner tried 3D spinning phones and asked to remove them.
+  - **Desktop (1000 px and up, where `animation-timeline: view()` is supported):**
+    - The features section `.hs` is 340vh tall and names a view timeline `--hs`.
+    - Inside it, `.hs-sticky` sticks to the top at 100vh and holds the section heading and the row of 10 cards.
+    - As you scroll down, the card row (`.hs-track`, `width: max-content`) slides left with `animation-timeline: --hs; animation-range: contain 0% contain 100%`, from the page's left margin until the last card meets the right margin.
+    - A 2 px progress line under the cards fills from left to right on the same timeline.
+  - **Phones, and browsers without scroll timelines:** the same cards sit in a normal sideways swipe row (`overflow-x: auto`, `scroll-snap-type: x mandatory`), with the next card peeking in from the edge.
+  - With reduced motion, the desktop effect is off and the plain swipe row is used.
+  - `reference/horizontal-swipe.gif` shows the intended motion.
 
 ## Home page, top to bottom
 
@@ -100,9 +101,14 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
      - the subline (muted)
      - the store badges
    - **Right:** a tall lilac panel with the Order details phone (rotated −4°, cropped by the bottom edge) and a small white "Order details" caption.
-3. **Feature index** (`#features`):
-   - Head: "Everything in Sewzy" (large) with "Ten things the app does for your shop." on the right, then a 1 px ink rule.
-   - **10 rows**, numbered 01–10 as an index. Each row has a big 400-weight title and a muted line. The order and screens are:
+3. **Feature cards** (`#features`):
+   - Head: "Everything in Sewzy" (`clamp(34px, 4.8vw, 60px)`) with "Ten things the app does for your shop." on the right, then a 1 px ink rule.
+   - **10 cards in one horizontal row** (see Motion). Each card is 340 px wide on desktop and up to 78vw on phones. A card has:
+     - a lilac panel with the feature's phone, flat and cropped by the panel's bottom edge
+     - a small number 01–10 (an index)
+     - the title (400 weight, 24–30 px)
+     - a muted line of text
+   - The order and screens are:
      1. customers
      2. new-order
      3. orders
@@ -113,12 +119,9 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
      8. employee
      9. shops
      10. backup
-   - **Desktop:** a sticky lilac "viewer" on the right shows the screen of the row in the middle of the window, spinning in 3D between them (see Motion).
-   - **Phones:** each row shows its own small phone (170 px) under the text, and the viewer is hidden.
-4. **Lookbook band:** full-width lilac, with 5 phones (calendar, orders, business, employee, shops) and small captions. They sit centred on desktop and in a sideways swipe row on phones.
-5. **Story band:** a big line "It started with one tailoring shop: my mom's." on the left. On the right: a short muted paragraph and a bold "Read my story" link.
-6. **Get Sewzy:** a huge "Get Sewzy" on the left. On the right: "For Android phones. iPhone is coming soon.", the badges, and "Questions? Write to sewzy.dev@gmail.com".
-7. **Footer:** dark ink, with the logo, My story, Privacy policy, the email, and "© 2026 Sewzy".
+4. **Story band:** a big line "It started with one tailoring shop: my mom's." on the left. On the right: a short muted paragraph and a bold "Read my story" link.
+5. **Get Sewzy:** a huge "Get Sewzy" on the left. On the right: "For Android phones. iPhone is coming soon.", the badges, and "Questions? Write to sewzy.dev@gmail.com".
+6. **Footer:** dark ink, with the logo, My story, Privacy policy, the email, and "© 2026 Sewzy".
 
 **Story and privacy pages:** the same nav and footer, and a huge 400-weight title above a 1 px ink rule, with a muted kicker.
 - **Story:** chapters separated by thin rules. The pull quote is large and purple. "So I built Sewzy" sits beside a lilac panel with the Order details phone.
@@ -142,6 +145,7 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
 - Serif fonts, bold display headings and heavy shadows.
 - Rounded cards and dark hero sections.
 - A paper slip, floating cards or glows.
+- A separate lookbook strip of phones (the owner removed it, since it repeated the feature cards).
 - Any "Made for …" tagline, or any mention of languages.
 - iPhone frames or status bars.
 - An App Store badge that looks clickable.
@@ -154,7 +158,7 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
 - Headline: The simple app for tailoring shops.
 - Subline: Customers, measurements, orders and payments in one place, on your phone. Works without internet.
 - Nav link: Get the app. Badges: "Get it on / Google Play" and "Coming soon to the / App Store".
-- Index head (heading `clamp(34px, 4.8vw, 60px)`): **Everything in Sewzy**, then "Ten things the app does for your shop."
+- Features head: **Everything in Sewzy**, then "Ten things the app does for your shop."
   1. **Customers:** Every customer with their phone number and open orders. Search by name or phone.
   2. **Orders and measurements:** Save each customer's sizes once. Every order keeps its own copy, with photos and the due date.
   3. **Work in the right order:** Orders are listed in the order to start them, so work finishes on time.
@@ -165,7 +169,6 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
   8. **Employees:** Assign orders to your tailors and keep track of what you pay them.
   9. **More than one shop:** Run more than one shop or branch, each with its own customers, orders and money.
   10. **Your data stays yours:** Everything stays on your phone. A backup goes to your own Google Drive, nowhere else.
-- Lookbook captions: Calendar, Orders, Business, Employees, Your shops
 - **Story band** (heading `clamp(32px, 4.2vw, 54px)`): It started with one tailoring shop: my mom's.
   - She found it hard to keep track of payments, and harder still to keep track of measurements. Sewzy was built for her shop first.
   - Link: Read my story
