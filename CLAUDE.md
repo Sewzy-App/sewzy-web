@@ -309,9 +309,9 @@ Title "Privacy policy", kicker "Last updated: 30 November 2026". The 11 sections
 
 The owner is a beginner, so explain each step in plain words.
 
-This folder is its own Git repo (`Sewzy-website`), separate from the app repo (`Dreams`, GitHub `Sewzy`). The website files are already at the top level.
+This folder is its own Git repo (`Sewzy-website`), separate from the app repo (`Dreams`, GitHub `sewzy-app`, private). The website files are already at the top level.
 
-1. Create a public GitHub repo named `sewzy-website` and push this repo's `main` to it.
+1. Create a public GitHub repo named `sewzy-web` (already made, public) and push this repo's `main` to it.
 2. Go to Settings → Pages, deploy from branch `main`, folder `/ (root)`.
-3. The site goes live at `https://<username>.github.io/sewzy-website/`. The privacy URL for the Play Console is `…/privacy.html`.
+3. The site goes live at `https://<username>.github.io/sewzy-web/`. The privacy URL for the Play Console is `…/privacy.html`.
 4. Commit or push only when the owner asks.
