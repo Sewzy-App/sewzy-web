@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My story · Sewzy</title>
+  <meta name="description" content="Why Sewzy was made: for my mom and her tailoring shop.">
+  <meta name="theme-color" content="#6A3FB5">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scrolltape" aria-hidden="true"><span class="cm"></span></div>
+  <div class="top">
+    <svg class="stitch" viewBox="0 0 760 260" aria-hidden="true" focusable="false"><defs><mask id="sew" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="260"><path class="reveal" d="M40 10 C 200 150, 430 30, 760 230"/></mask></defs><path class="thread" d="M40 10 C 200 150, 430 30, 760 230" mask="url(#sew)"/></svg>
+    <header class="nav wrap">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="40" height="40">Sewzy</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screens">App screens</a>
+        <a href="story.html">My story</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+      <a class="pill" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>Get the app</a>
+    </header>
+
+    <div class="wrap page-title story-title">
+      <h1>My story</h1>
+      <p class="kicker">Sewzy started with one tailoring shop: my mom's.</p>
+    </div>
+  </div>
+
+  <main class="wrap story">
+    <section class="chapter">
+      <h2>The shop</h2>
+      <p>My mom runs a tailoring shop. Every day, customers come in with clothes to stitch, and every order comes with measurements, a due date and a payment.</p>
+    </section>
+
+    <blockquote class="pull">“Keeping track of payments was hard. Keeping track of measurements was harder.”</blockquote>
+
+    <section class="chapter">
+      <h2>The problem</h2>
+      <p>She found it hard to keep track of it all. Who had paid, who still owed, and how much was left.</p>
+      <p>And most of all, the measurements. A size that is lost or written down wrong means a garment that does not fit.</p>
+    </section>
+
+    <section class="chapter with-phone">
+      <div>
+        <h2>So I built Sewzy</h2>
+        <p>Sewzy keeps every customer's measurements in one place, and every order keeps its own copy.</p>
+        <p>It remembers who has paid and who still owes, and reminds her every morning what is due.</p>
+        <p>It works on her phone, even without internet.</p>
+      </div>
+      <div class="device story-phone"><img src="screens/order-detail.webp" width="540" height="1169" alt="An order in Sewzy with the customer, the balance and the measurements"></div>
+    </section>
+
+    <section class="chapter">
+      <h2>Now for your shop too</h2>
+      <p>What helps my mom can help other tailoring and boutique shops too.</p>
+      <div class="store ">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M5 3.2v17.6l15.2-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.2l10 10M5 20.8l10-10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span><small>Get it on</small>Google Play</span></a>
+          <span class="badge off" aria-label="App Store: coming soon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon on the</small>App Store</span></span>
+        </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand small" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Sewzy</a>
+      <a href="story.html">My story</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a>
+      <span>© 2026 Sewzy</span>
+    </div>
+  </footer>
+</body>
+</html>
