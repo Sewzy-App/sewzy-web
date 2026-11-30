@@ -1,0 +1,166 @@
+/* Sewzy website: plain CSS, light mode only. No external fonts or scripts. */
+
+:root {
+  --purple: #6A3FB5;
+  --lilac: #EFE8FA;
+  --paper: #FAF8FE;
+  --ink: #1F1B2B;
+  --muted: #625B74;
+  --rule: #E6E0F0;
+  --stitch: rgba(106, 63, 181, 0.38);
+  --sans: -apple-system, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+  /* High-contrast fashion serif from the system: Didot/Bodoni on Apple, Noto Serif on Android */
+  --serif: "Didot", "Bodoni 72", "Bodoni MT", "Noto Serif Display", "Noto Serif", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: var(--purple); font-weight: 600; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; border-radius: 4px; }
+
+.wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- Top: gradient + pattern paper ---------- */
+.top {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(106, 63, 181, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(106, 63, 181, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(180deg, #E8DDFA 0%, #F1EAFC 55%, var(--paper) 100%);
+}
+
+/* the stitch that sews itself in on load */
+.stitch { position: absolute; top: 0; right: 0; width: 78%; max-width: 760px; height: auto; pointer-events: none; }
+.stitch .thread { fill: none; stroke: var(--purple); stroke-opacity: 0.14; stroke-width: 3; stroke-dasharray: 7 7; stroke-linecap: round; }
+.stitch .reveal { fill: none; stroke: #fff; stroke-width: 12; stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: sew 2.4s ease-out 0.2s forwards; }
+@keyframes sew { to { stroke-dashoffset: 0; } }
+
+/* header */
+.site-header { position: relative; padding: 22px 0 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: 0.5px; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; display: block; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; gap: 8px; padding-top: 36px; padding-bottom: 44px; align-items: center; }
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(50px, 12vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -1px;
+  margin: 0 0 24px;
+  max-width: 14ch;
+}
+.hero .lead { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 30em; margin: 0; }
+
+.draft { width: 100%; max-width: 360px; height: auto; justify-self: center; margin-top: 28px; }
+.draft .cut { fill: rgba(255, 255, 255, 0.55); stroke: var(--ink); stroke-width: 1.6; }
+.draft .seam { fill: none; stroke: var(--purple); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.draft .mark { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.draft .dim { fill: none; stroke: var(--purple); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.draft .btn { fill: #fff; stroke: var(--ink); stroke-width: 1.4; }
+.draft .chalk { font-family: var(--serif); font-style: italic; font-size: 21px; fill: var(--purple); }
+.draft .chalk.big { font-size: 34px; fill: var(--ink); }
+
+/* ---------- Measuring tape ---------- */
+.tape {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+  background-color: var(--purple);
+  background-image:
+    linear-gradient(90deg, var(--lilac) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--lilac) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 232, 250, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lilac) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--lilac) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 232, 250, 0.8) 1px, transparent 1px);
+  background-size: 30px 22px, 15px 14px, 3px 8px, 30px 22px, 15px 14px, 3px 8px;
+  background-position: 0 0, 0 0, 0 0, 0 100%, 0 100%, 0 100%;
+  background-repeat: repeat-x;
+  box-shadow: 0 6px 18px rgba(106, 63, 181, 0.18);
+}
+.tape-num { position: absolute; left: 0; top: 0; height: 64px; width: auto; }
+.tape-num text { fill: #fff; font: 600 13px var(--sans); text-anchor: middle; }
+
+/* ---------- Features: editorial list with stitched rules ---------- */
+.features { list-style: none; margin-top: 0; margin-bottom: 0; padding-top: 40px; padding-bottom: 8px; }
+.features li { display: grid; gap: 6px; padding: 30px 0; border-top: 2px dashed var(--stitch); }
+.features li:first-child { border-top: 0; }
+.features h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0; }
+.features p { margin: 0; font-size: 19px; line-height: 1.65; max-width: 34em; }
+
+/* ---------- Languages + hang tag ---------- */
+.made { display: grid; gap: 34px; align-items: center; padding-top: 34px; padding-bottom: 56px; }
+.made::before { content: ""; position: absolute; top: 0; left: 22px; right: 22px; border-top: 2px dashed var(--stitch); }
+.made p { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.4; margin: 0; max-width: 24em; }
+
+.tag-wrap { position: relative; justify-self: start; padding-top: 34px; }
+.tag-wrap svg.string { position: absolute; left: 0; top: 0; width: 60px; height: 64px; z-index: 1; }
+.tag {
+  position: relative;
+  display: block;
+  width: 260px;
+  padding: 24px 28px 24px 56px;
+  background: #fff;
+  border: 1.5px solid var(--purple);
+  border-radius: 16px;
+  transform: rotate(-3deg);
+  color: var(--purple);
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.15;
+  filter: drop-shadow(0 8px 14px rgba(31, 27, 43, 0.12));
+}
+.tag::before { content: ""; position: absolute; left: 22px; top: 22px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--purple); background: var(--paper); }
+.tag::after { content: ""; position: absolute; inset: 7px; border: 1px dashed var(--stitch); border-radius: 11px; pointer-events: none; }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--lilac); padding: 56px 0 60px; }
+.contact h2 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.1; margin: 0 0 22px; }
+.button { display: inline-block; min-height: 56px; padding: 15px 26px; border-radius: 14px; background: var(--purple); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; word-break: break-word; }
+.button:hover { background: #5A33A0; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--rule); padding: 26px 0 42px; color: var(--muted); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: center; }
+
+/* ---------- Privacy page ---------- */
+.page-title { padding-top: 36px; padding-bottom: 40px; }
+.page-title h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 10vw, 84px); line-height: 1; letter-spacing: -0.8px; margin: 0 0 14px; }
+.page-title p { color: var(--muted); margin: 0; }
+
+.policy { padding-top: 12px; padding-bottom: 56px; }
+.policy section { display: grid; gap: 8px; padding: 28px 0; border-top: 2px dashed var(--stitch); }
+.policy section:first-child { border-top: 0; }
+.policy h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.2; margin: 0; }
+.policy p { margin: 0 0 14px; max-width: 36em; }
+.policy p:last-child { margin-bottom: 0; }
+.policy ul { margin: 0; padding-left: 22px; max-width: 36em; }
+.policy li { margin-bottom: 6px; }
+.policy a { word-break: break-word; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 820px) {
+  .hero { grid-template-columns: 1.3fr 1fr; padding-top: 56px; padding-bottom: 72px; }
+  .draft { margin-top: 0; max-width: 400px; }
+  .features li { grid-template-columns: 5fr 7fr; gap: 40px; padding: 40px 0; align-items: baseline; }
+  .made { grid-template-columns: 1fr auto; }
+  .tag-wrap { justify-self: end; }
+  .policy section { grid-template-columns: 4fr 8fr; gap: 40px; padding: 34px 0; align-items: baseline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stitch .reveal { animation: none; stroke-dashoffset: 0; }
+}
