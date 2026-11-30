@@ -61,9 +61,24 @@ a.badge:hover { background: var(--purple); border-color: var(--purple); }
 .hero-foot { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--ink); display: grid; gap: 24px; }
 .lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--muted); max-width: 26em; }
 .hero-panel { position: relative; display: grid; place-items: center; background: var(--lilac); aspect-ratio: 4 / 5; overflow: hidden; }
-.hero-phone { width: 56%; max-width: 290px; transform: translateY(10%) rotate(-4deg); }
-.hero-panel figcaption, .look figcaption { font-size: 14px; color: var(--muted); }
-.hero-panel figcaption { position: absolute; left: 18px; bottom: 14px; color: var(--ink); background: var(--white); padding: 4px 10px; }
+.duo { position: relative; width: 100%; height: 100%; min-height: 520px; perspective: 1200px; transform-style: preserve-3d; }
+.hero-phone { position: absolute; left: 50%; top: 14%; width: 46%; max-width: 250px; margin-left: -23%; transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 1.5px #3A3348, 1px 0 0 #2A2537, 2px 0 0 #2A2537, 3px 0 0 #262134, 4px 0 0 #221D30, 5px 0 0 #1E1A2B; }
+/* two phones take turns coming to the front, like shuffling two cards; always slightly tilted, never a full turn */
+.hp-a, .hp-b { animation: shuffle 12s ease-in-out infinite; }
+.hp-b { animation-delay: -6s; }
+/* screens face left, towards the headline; drifts gently while it waits, then the two swap places */
+@keyframes shuffle {
+  0%       { transform: translate3d(-16%, 0, 60px) rotateY(-16deg) rotateX(4deg) rotateZ(2deg); }
+  20%      { transform: translate3d(-14%, -2%, 60px) rotateY(-22deg) rotateX(2deg) rotateZ(3deg); }
+  38%      { transform: translate3d(-16%, 0, 60px) rotateY(-16deg) rotateX(4deg) rotateZ(2deg); }
+  48%      { transform: translate3d(78%, 3%, -30px) rotateY(-26deg) rotateZ(5deg); }
+  58%      { transform: translate3d(24%, -6%, -160px) rotateY(-20deg) rotateX(3deg) rotateZ(5deg) scale(.94); }
+  74%      { transform: translate3d(26%, -8%, -160px) rotateY(-26deg) rotateX(2deg) rotateZ(6deg) scale(.94); }
+  88%      { transform: translate3d(24%, -6%, -160px) rotateY(-20deg) rotateX(3deg) rotateZ(5deg) scale(.94); }
+  96%      { transform: translate3d(-60%, 2%, 20px) rotateY(-10deg) rotateZ(0deg); }
+  100%     { transform: translate3d(-16%, 0, 60px) rotateY(-16deg) rotateX(4deg) rotateZ(2deg); }
+}
 
 /* ---------- Feature cards: a horizontal swipe ---------- */
 .features { padding-top: 40px; padding-bottom: 80px; }
@@ -73,9 +88,10 @@ a.badge:hover { background: var(--purple); border-color: var(--purple); }
 .sec-head p { margin: 0; color: var(--muted); max-width: 26em; }
 .hs-sticky { position: relative; }
 .hs-sticky .sec-head { width: 100%; }
+.hs-window { overflow: hidden; }
 .hs-track {
-  list-style: none; margin: 0 auto; max-width: none; padding: 32px 24px 12px; display: flex; gap: 20px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none;
+  list-style: none; margin: 0; max-width: none; padding: 32px 0 12px; display: flex; gap: 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
 .hs-track::-webkit-scrollbar { display: none; }
 .card { flex: none; width: min(78vw, 330px); scroll-snap-align: start; }
@@ -191,12 +207,13 @@ html { scrollbar-color: var(--purple) var(--lilac); }
   @supports (animation-timeline: view()) {
     .hs { height: 340vh; view-timeline-name: --hs; }
     .hs-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-    .hs-track { overflow: visible; width: max-content; padding: 30px 24px 0; margin: 0; scroll-snap-type: none;
+    .hs-track { overflow: visible; width: max-content; padding: 30px 0 0; margin: 0; scroll-snap-type: none;
       animation: slide-x linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
-    @keyframes slide-x { from { transform: translateX(max(0px, calc((100vw - 1280px) / 2))); } to { transform: translateX(calc(-100% + 100vw - max(0px, calc((100vw - 1280px) / 2)))); } }
+    /* slides inside the content width only: from the left edge of the rule to its right edge */
+    @keyframes slide-x { from { transform: translateX(0); } to { transform: translateX(calc(-100% + min(1232px, 100vw - 48px))); } }
     .card { width: 340px; }
     .card-shot { aspect-ratio: 5 / 5.4; }
-    .hs-progress { display: block; position: relative; height: 2px; margin: 34px auto 0; width: min(1232px, calc(100vw - 48px)); background: var(--line); }
+    .hs-progress { display: block; position: relative; height: 2px; margin: 34px 0 0; background: var(--line); }
     .hs-progress span { position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: grow-x linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
     @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   }
@@ -204,6 +221,9 @@ html { scrollbar-color: var(--purple) var(--lilac); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hp-a, .hp-b { animation: none !important; }
+  .hp-a { transform: translate3d(-16%, 0, 60px) rotateY(-16deg) rotateX(4deg) rotateZ(2deg); }
+  .hp-b { transform: translate3d(24%, -6%, -160px) rotateY(-20deg) rotateX(3deg) rotateZ(5deg) scale(.94); }
   .hs { height: auto !important; }
   .hs-sticky { position: relative !important; height: auto !important; }
   .hs-track { animation: none !important; overflow-x: auto !important; width: auto !important; scroll-snap-type: x mandatory !important; }
