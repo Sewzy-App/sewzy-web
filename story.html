@@ -9,9 +9,10 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="tape.js" defer></script>
 </head>
 <body>
-  <div class="scrolltape" aria-hidden="true"><span class="cm"></span></div>
+  <div class="scrolltape" aria-hidden="true"><div class="tape-strip"></div><span class="ptr" title="Drag to scroll"><i class="tri"></i><span class="lens"><span class="zoom"><span class="copy"></span></span></span></span></div>
   <header class="nav wrap">
     <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Sewzy</a>
     <nav class="links" aria-label="Main">

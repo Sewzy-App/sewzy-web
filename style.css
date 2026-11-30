@@ -151,29 +151,62 @@ a.badge:hover { background: var(--purple); border-color: var(--purple); }
 .policy li { margin-bottom: 6px; }
 .policy a { word-break: break-word; }
 
-/* ---------- Scroll bar as a measuring tape ---------- */
-html { scrollbar-color: var(--purple) var(--lilac); }
-::-webkit-scrollbar { width: 16px; }
-::-webkit-scrollbar-track {
-  background:
-    repeating-linear-gradient(180deg, rgba(106, 63, 181, 0.5) 0 1px, transparent 1px 8px) left / 5px 100% no-repeat,
-    repeating-linear-gradient(180deg, var(--purple) 0 1.5px, transparent 1.5px 40px) left / 10px 100% no-repeat,
-    var(--mist);
-}
-::-webkit-scrollbar-thumb { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0 1px, transparent 1px 8px) left / 5px 100% no-repeat, var(--purple); border-radius: 3px; border: 2px solid var(--mist); }
+/* ---------- Scroll bar: a quiet measuring tape with a black pointer and a liquid-glass magnifier (drawn by tape.js) ---------- */
+/* the browser's own bar is hidden only when tape.js is running */
+html.has-tape { scrollbar-width: none; }
+html.has-tape::-webkit-scrollbar { width: 0; height: 0; }
 
-@property --cm { syntax: "<integer>"; inherits: true; initial-value: 0; }
-@property --fs { syntax: "<length>"; inherits: true; initial-value: 12px; }
-.scrolltape { display: none; }
-@supports (animation-timeline: scroll()) {
-  .scrolltape { display: block; position: fixed; right: 22px; top: 22vh; z-index: 50; pointer-events: none; animation: tape-ride linear both; animation-timeline: scroll(root block); }
-  .scrolltape .cm { display: inline-block; counter-reset: cm var(--cm); padding: 5px 10px; background: var(--ink); color: var(--white); font: 700 var(--fs)/1 var(--font); letter-spacing: 0.01em; }
-  .scrolltape .cm::after { content: counter(cm) " cm"; }
-  @keyframes tape-ride {
-    0% { --cm: 0; top: 22vh; --fs: 12px; }
-    50% { --cm: 75; --fs: 15px; }
-    100% { --cm: 150; top: 88vh; --fs: 18px; }
-  }
+.scrolltape { position: fixed; top: 0; right: 0; width: 56px; height: 100vh; z-index: 50; pointer-events: none; }
+.tape-strip { position: absolute; top: 0; right: 0; width: 24px; height: 100%; pointer-events: auto; cursor: pointer; }
+.tape-art { display: block; }
+.tape-art .ts { stroke: rgba(22, 19, 31, 0.09); stroke-width: 0.75; }
+.tape-art .tm { stroke: rgba(22, 19, 31, 0.13); stroke-width: 0.75; }
+.tape-art .tl { stroke: rgba(22, 19, 31, 0.18); stroke-width: 0.75; }
+.tape-art .tn { font: 400 6px var(--font); fill: rgba(22, 19, 31, 0.3); text-anchor: end; }
+.copy .tape-art .tn { fill: rgba(22, 19, 31, 0.75); font-weight: 700; font-size: 6.5px; }
+.copy .tape-art .tl { stroke: rgba(22, 19, 31, 0.55); stroke-width: 0.9; }
+.copy .tape-art .tm { stroke: rgba(22, 19, 31, 0.45); stroke-width: 0.85; }
+.copy .tape-art .ts { stroke: rgba(22, 19, 31, 0.38); stroke-width: 0.8; }
+
+.ptr { position: absolute; right: 0; top: 0; width: 46px; height: 0; pointer-events: none; display: none; }
+html.has-tape .ptr { display: block; }
+/* the grab area around the pointer and glass */
+.ptr::before { content: ""; position: absolute; right: -3px; top: -18px; width: 46px; height: 36px; pointer-events: auto; cursor: grab; touch-action: none; }
+.dragging .ptr::before { cursor: grabbing; }
+/* black pointer, left of the glass */
+.tri { position: absolute; right: 31px; top: -5px; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .15s ease; }
+.dragging .tri { transform: scale(1.2); }
+/* the glass sits on the tape and shows it enlarged */
+.lens {
+  position: absolute; right: -3px; top: -15px; width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+  /* liquid glass: no hard outline; the edge shows as light bending through it */
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.9) 55%, rgba(244, 240, 252, 0.8) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(180%); backdrop-filter: blur(3px) saturate(180%);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset -1.5px -1.5px 2px rgba(106, 63, 181, 0.18),
+    inset 2px 0 3px -1px rgba(255, 40, 120, 0.28),
+    inset -2px 0 3px -1px rgba(0, 170, 255, 0.28),
+    0 6px 14px rgba(22, 19, 31, 0.10);
+  transition: transform .15s ease;
+}
+.dragging .lens { transform: scale(1.08); }
+.lens::before { /* thin rainbow ring at the edge, like light splitting in glass */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 2;
+  background: conic-gradient(from 210deg, rgba(255, 60, 140, 0.45), rgba(255, 210, 90, 0.3), rgba(90, 220, 255, 0.45), rgba(150, 110, 255, 0.4), rgba(255, 60, 140, 0.45));
+  -webkit-mask: radial-gradient(circle, transparent 78%, #000 92%, transparent 100%); mask: radial-gradient(circle, transparent 78%, #000 92%, transparent 100%);
+}
+.lens::after { /* glass shine */
+  content: ""; position: absolute; left: 5px; top: 4px; width: 10px; height: 5px; border-radius: 50%; z-index: 3;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)); transform: rotate(-28deg); }
+.zoom { position: absolute; inset: 0; transform: scale(1.4); transform-origin: 50% 50%; }
+.copy { position: absolute; right: 3px; top: 0; }
+/* colour ghosts on the enlarged tape, as glass bends red and blue light differently */
+.copy .tape-art { filter: drop-shadow(0.7px 0 0 rgba(255, 30, 110, 0.55)) drop-shadow(-0.7px 0 0 rgba(0, 160, 255, 0.55)); }
+@media (max-width: 759px) {
+  .tri { right: 29px; width: 7px; height: 9px; top: -4.5px; }
+  .lens { width: 28px; height: 28px; top: -14px; right: -2px; }
+  .copy { right: 2px; }
 }
 
 /* ---------- Wider screens ---------- */
@@ -196,10 +229,6 @@ html { scrollbar-color: var(--purple) var(--lilac); }
   .hero-foot { grid-template-columns: 1fr; }
   .hero-panel { aspect-ratio: auto; min-height: 560px; }
 
-}
-@media (max-width: 759px) {
-  .scrolltape { right: 2px; }
-  .scrolltape .cm { padding: 3px 6px; font-size: 10px !important; }
 }
 
 /* ---------- Desktop: the section holds still and the cards slide sideways as you scroll down ---------- */
