@@ -197,8 +197,8 @@ The browser's own scroll bar is replaced by a quiet measuring tape on the right 
   - The tape is redrawn on resize and whenever the page height changes (ResizeObserver).
 - **The tape is very light:** hairline ticks at 9–18% ink, and numbers 6 px at 30% ink. The owner asked for it to be light grey and thin.
 - **The pointer:** a small **black triangle** (8×10 px) pointing at the tape. It moves from top to bottom as you scroll.
-- **The glass:** a 30 px circle sitting **on the tape, to the right of the triangle**, that shows the tape **magnified 1.4×**.
-  - `.copy` holds a second copy of the tape SVG. `tape.js` sets `copy.style.top = -(pointerY − 15)px` on every scroll, so the enlarged copy stays exactly lined up with the tape under the glass.
+- **The glass:** a 34 px circle (radius 17) to the right of the triangle, **centred on the tape numbers** (x = 6 of the 24 px tape), that shows the tape **magnified 1.4×**. The owner asked for it centred on the numbers and 2 px larger in radius (1 Dec).
+  - `.copy` holds a second copy of the tape SVG. `tape.js` sets `copy.style.top = -(pointerY − 17)px` on every scroll, so the enlarged copy stays exactly lined up with the tape under the glass.
   - The magnified ticks and numbers are darker.
   - **Liquid-glass look, with no hard outline:**
     - a white radial fill
@@ -214,7 +214,7 @@ The browser's own scroll bar is replaced by a quiet measuring tape on the right 
   - Dragging uses `behavior: 'instant'`, so the page follows the finger exactly.
   - While dragging, the glass grows slightly.
 - **Safe fallback:** `tape.js` adds `has-tape` to `<html>`, and only then is the browser's scroll bar hidden. Without the script, the normal scroll bar stays.
-- On phones the glass is 28 px.
+- On phones the glass is 32 px.
 - See `reference/tape-drag.gif` and `reference/tape-lens.gif`.
 
 ## Exact text

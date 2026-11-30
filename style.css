@@ -171,14 +171,14 @@ html.has-tape::-webkit-scrollbar { width: 0; height: 0; }
 .ptr { position: absolute; right: 0; top: 0; width: 46px; height: 0; pointer-events: none; display: none; }
 html.has-tape .ptr { display: block; }
 /* the grab area around the pointer and glass */
-.ptr::before { content: ""; position: absolute; right: -3px; top: -18px; width: 46px; height: 36px; pointer-events: auto; cursor: grab; touch-action: none; }
+.ptr::before { content: ""; position: absolute; right: -3px; top: -18px; width: 52px; height: 36px; pointer-events: auto; cursor: grab; touch-action: none; }
 .dragging .ptr::before { cursor: grabbing; }
-/* black pointer, left of the glass */
-.tri { position: absolute; right: 31px; top: -5px; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .15s ease; }
+/* black pointer, left of the glass; the glass is centred on the tape numbers (x = 6 of the 24 px tape) */
+.tri { position: absolute; right: 39px; top: -5px; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .15s ease; }
 .dragging .tri { transform: scale(1.2); }
 /* the glass sits on the tape and shows it enlarged */
 .lens {
-  position: absolute; right: -3px; top: -15px; width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+  position: absolute; right: 1px; top: -17px; width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
   /* liquid glass: no hard outline; the edge shows as light bending through it */
   background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.9) 55%, rgba(244, 240, 252, 0.8) 100%);
   -webkit-backdrop-filter: blur(3px) saturate(180%); backdrop-filter: blur(3px) saturate(180%);
@@ -200,13 +200,13 @@ html.has-tape .ptr { display: block; }
   content: ""; position: absolute; left: 5px; top: 4px; width: 10px; height: 5px; border-radius: 50%; z-index: 3;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)); transform: rotate(-28deg); }
 .zoom { position: absolute; inset: 0; transform: scale(1.4); transform-origin: 50% 50%; }
-.copy { position: absolute; right: 3px; top: 0; }
+.copy { position: absolute; right: -1px; top: 0; }
 /* colour ghosts on the enlarged tape, as glass bends red and blue light differently */
 .copy .tape-art { filter: drop-shadow(0.7px 0 0 rgba(255, 30, 110, 0.55)) drop-shadow(-0.7px 0 0 rgba(0, 160, 255, 0.55)); }
 @media (max-width: 759px) {
-  .tri { right: 29px; width: 7px; height: 9px; top: -4.5px; }
-  .lens { width: 28px; height: 28px; top: -14px; right: -2px; }
-  .copy { right: 2px; }
+  .tri { right: 37px; width: 7px; height: 9px; top: -4.5px; }
+  .lens { width: 32px; height: 32px; top: -16px; right: 2px; }
+  .copy { right: -2px; }
 }
 
 /* ---------- Wider screens ---------- */
