@@ -134,6 +134,7 @@ Title "Privacy policy", "Last updated: 30 November 2026".
    - Camera and photos: clothes and logo photos.
    - Notifications: reminders for the owner.
    - Exact alarms: reminders on time.
+   - Start after restart: reminders come back after the phone restarts.
    - Internet: only for Google Drive backup.
 7. **No ads, no tracking:** No ads, no tracking, no analytics, no selling or sharing of data with anyone.
 8. **Deleting data:** Deleting a customer, order or photo in the app removes it from the phone; uninstalling the app removes all data on the phone. Backups in the owner's Google Drive can be deleted by the owner from their Drive.
