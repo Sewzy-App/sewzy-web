@@ -5,150 +5,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sewzy: the simple app for tailoring shops</title>
   <meta name="description" content="Customers, measurements, orders and payments in one place, on your phone. Works without internet.">
-  <meta name="theme-color" content="#6A3FB5">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="scrolltape" aria-hidden="true"><span class="cm"></span></div>
-  <div class="top">
-    <svg class="stitch" viewBox="0 0 760 260" aria-hidden="true" focusable="false"><defs><mask id="sew" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="260"><path class="reveal" d="M40 10 C 200 150, 430 30, 760 230"/></mask></defs><path class="thread" d="M40 10 C 200 150, 430 30, 760 230" mask="url(#sew)"/></svg>
-    <header class="nav wrap">
-      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="40" height="40">Sewzy</a>
-      <nav class="links" aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#screens">App screens</a>
-        <a href="story.html">My story</a>
-        <a href="privacy.html">Privacy policy</a>
-      </nav>
-      <a class="pill" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>Get the app</a>
-    </header>
-
-    <section class="hero wrap">
-      <a class="hello" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Made for small tailoring and boutique shops in India<span class="chip">Get the app</span></a>
-      <h1>The simple app for <span class="grad">tailoring shops</span></h1>
-      <p class="lead">Customers, measurements, orders and payments in one place, on your phone. Works without internet.</p>
-      <div class="store center">
-          <a class="badge" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M5 3.2v17.6l15.2-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.2l10 10M5 20.8l10-10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span><small>Get it on</small>Google Play</span></a>
-          <span class="badge off" aria-label="App Store: coming soon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon on the</small>App Store</span></span>
-        </div>
-      <div class="sticker" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="120" height="120" focusable="false"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
-          <circle cx="60" cy="60" r="58" fill="#6A3FB5"/><circle cx="60" cy="60" r="30" fill="#EFE8FA"/>
-          <text class="ring-text"><textPath href="#ring">Works without internet · Works without internet ·</textPath></text>
-          <path d="M52 74 L 66 44 M 63 46 l 5 -4 -1 6" stroke="#6A3FB5" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52 74 C 44 66, 58 60, 50 52" stroke="#6A3FB5" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="cluster-wrap">
-        <div class="cluster">
-          <div class="device p-left"><img src="screens/calendar.webp" width="540" height="1169" alt="The Calendar screen of the Sewzy app"></div>
-          <div class="device p-right"><img src="screens/customers.webp" width="540" height="1169" alt="The Customers screen of the Sewzy app"></div>
-          <div class="device p-mid"><img src="screens/orders.webp" width="540" height="1169" alt="The Orders screen of the Sewzy app"></div>
-          <div class="float f1" aria-hidden="true"><span class="fk">To collect this month</span><b>₹8,450</b><span class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:60%"></i><i class="hi" style="height:95%"></i></span></div>
-          <div class="float f2" aria-hidden="true"><span class="tag">Start today</span><b>MB-1126-044</b><span class="fk">Sunita · Salwar · due 24 Nov</span></div>
-          <div class="float f3" aria-hidden="true"><span class="wa">✓✓</span><span>Hi Anitha, your Blouse is ready for pickup.</span></div>
-          <div class="float f4" aria-hidden="true"><span class="fk">Measurements</span><span class="m"><b>36</b> Bust</span><span class="m"><b>30</b> Waist</span></div>
-          <svg class="mini-spool" viewBox="-40 -40 80 80" aria-hidden="true" focusable="false"><g class="spool"><circle r="38" class="flange"/><circle r="31" class="wrap w1"/><circle r="22" class="wrap w2"/><circle r="9" class="hole"/></g></svg>
-          <svg class="mini-scissors" viewBox="-75 -40 150 80" aria-hidden="true" focusable="false"><g class="scissors">
-            <g class="blade a"><circle r="100" fill="none" stroke="none"/><path d="M0 0 L 86 -10 C 90 -9, 90 -4, 86 -3 L 6 8 Z" class="metal"/><path d="M0 0 L -32 10" class="arm"/><circle cx="-46" cy="15" r="14" class="ring"/></g>
-            <g class="blade b"><circle r="100" fill="none" stroke="none"/><path d="M0 0 L 86 10 C 90 9, 90 4, 86 3 L 6 -8 Z" class="metal"/><path d="M0 0 L -32 -10" class="arm"/><circle cx="-46" cy="-15" r="14" class="ring"/></g>
-            <circle r="5" class="pivot"/></g></svg>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="tape" role="presentation"><svg class="tape-num" viewBox="0 0 2430 64" width="2430" height="64" aria-hidden="true" focusable="false"><text x="30" y="37">1</text><text x="60" y="37">2</text><text x="90" y="37">3</text><text x="120" y="37">4</text><text x="150" y="37">5</text><text x="180" y="37">6</text><text x="210" y="37">7</text><text x="240" y="37">8</text><text x="270" y="37">9</text><text x="300" y="37">10</text><text x="330" y="37">11</text><text x="360" y="37">12</text><text x="390" y="37">13</text><text x="420" y="37">14</text><text x="450" y="37">15</text><text x="480" y="37">16</text><text x="510" y="37">17</text><text x="540" y="37">18</text><text x="570" y="37">19</text><text x="600" y="37">20</text><text x="630" y="37">21</text><text x="660" y="37">22</text><text x="690" y="37">23</text><text x="720" y="37">24</text><text x="750" y="37">25</text><text x="780" y="37">26</text><text x="810" y="37">27</text><text x="840" y="37">28</text><text x="870" y="37">29</text><text x="900" y="37">30</text><text x="930" y="37">31</text><text x="960" y="37">32</text><text x="990" y="37">33</text><text x="1020" y="37">34</text><text x="1050" y="37">35</text><text x="1080" y="37">36</text><text x="1110" y="37">37</text><text x="1140" y="37">38</text><text x="1170" y="37">39</text><text x="1200" y="37">40</text><text x="1230" y="37">41</text><text x="1260" y="37">42</text><text x="1290" y="37">43</text><text x="1320" y="37">44</text><text x="1350" y="37">45</text><text x="1380" y="37">46</text><text x="1410" y="37">47</text><text x="1440" y="37">48</text><text x="1470" y="37">49</text><text x="1500" y="37">50</text><text x="1530" y="37">51</text><text x="1560" y="37">52</text><text x="1590" y="37">53</text><text x="1620" y="37">54</text><text x="1650" y="37">55</text><text x="1680" y="37">56</text><text x="1710" y="37">57</text><text x="1740" y="37">58</text><text x="1770" y="37">59</text><text x="1800" y="37">60</text><text x="1830" y="37">61</text><text x="1860" y="37">62</text><text x="1890" y="37">63</text><text x="1920" y="37">64</text><text x="1950" y="37">65</text><text x="1980" y="37">66</text><text x="2010" y="37">67</text><text x="2040" y="37">68</text><text x="2070" y="37">69</text><text x="2100" y="37">70</text><text x="2130" y="37">71</text><text x="2160" y="37">72</text><text x="2190" y="37">73</text><text x="2220" y="37">74</text><text x="2250" y="37">75</text><text x="2280" y="37">76</text><text x="2310" y="37">77</text><text x="2340" y="37">78</text><text x="2370" y="37">79</text><text x="2400" y="37">80</text></svg></div>
+  <header class="nav wrap">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Sewzy</a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="story.html">My story</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+    <a class="nav-get" href="https://play.google.com/store/apps/details?id=com.sewzy.app">Get the app</a>
+  </header>
 
   <main>
-  <div class="marquee" aria-hidden="true">
-    <div class="track"><div class="run"><span class="w">Measurements</span><span class="x" aria-hidden="true"></span><span class="w o">Orders</span><span class="x" aria-hidden="true"></span><span class="w">Reminders</span><span class="x" aria-hidden="true"></span><span class="w o">Payments</span><span class="x" aria-hidden="true"></span><span class="w">WhatsApp</span><span class="x" aria-hidden="true"></span><span class="w o">Backup</span><span class="x" aria-hidden="true"></span><span class="w">Bills</span><span class="x" aria-hidden="true"></span><span class="w o">Customers</span><span class="x" aria-hidden="true"></span></div><div class="run"><span class="w">Measurements</span><span class="x" aria-hidden="true"></span><span class="w o">Orders</span><span class="x" aria-hidden="true"></span><span class="w">Reminders</span><span class="x" aria-hidden="true"></span><span class="w o">Payments</span><span class="x" aria-hidden="true"></span><span class="w">WhatsApp</span><span class="x" aria-hidden="true"></span><span class="w o">Backup</span><span class="x" aria-hidden="true"></span><span class="w">Bills</span><span class="x" aria-hidden="true"></span><span class="w o">Customers</span><span class="x" aria-hidden="true"></span></div></div>
-  </div>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>The simple app for tailoring shops.</h1>
+        <div class="hero-foot">
+          <p class="lead">Customers, measurements, orders and payments in one place, on your phone. Works without internet.</p>
+          <div class="store ">
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M5 3.2v17.6l15.2-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.2l10 10M5 20.8l10-10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span><small>Get it on</small>Google Play</span></a>
+      <span class="badge soon" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+    </div>
+        </div>
+      </div>
+      <figure class="hero-panel">
+        <div class="device hero-phone"><img src="screens/order-detail.webp" width="540" height="1169" alt="An order in Sewzy: Anitha, Salwar, due 22 November, with her measurements"></div>
+        <figcaption>Order details</figcaption>
+      </figure>
+    </section>
 
     <section class="features wrap" id="features" aria-labelledby="features-title">
-      <h2 id="features-title" class="sr-only">Features</h2>
-      <div class="feat-grid">
-        <article class="feat">
-          <svg class="ficon" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" focusable="false"><path d="M4 15V9a8 4 0 0 1 16 0v6a8 4 0 0 1-16 0Z"/><path d="M4 9a8 4 0 0 0 16 0"/><path d="M12 13v3M8 12.5v2M16 12.5v2"/></svg>
-          <h3>Orders and measurements</h3>
-          <p>Save each customer's sizes once. Every order keeps its own copy, with photos and the due date.</p>
-        </article>
-        <article class="feat">
-          <svg class="ficon" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
-          <h3>Reminders on time</h3>
-          <p>A morning reminder of what is due, late or waiting, so nothing is forgotten.</p>
-        </article>
-        <article class="feat">
-          <svg class="ficon" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" focusable="false"><path d="M4 18.5 5.3 15A8 8 0 1 1 8.6 18Z"/><path d="M9 10.5h6M9 13.5h4"/></svg>
-          <h3>WhatsApp messages</h3>
-          <p>Tell customers their order is received or ready, with the bill. You tap send yourself.</p>
-        </article>
-        <article class="feat">
-          <svg class="ficon" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></svg>
-          <h3>Your data stays yours</h3>
-          <p>Everything stays on your phone. A backup goes to your own Google Drive, nowhere else.</p>
-        </article>
+      <div class="sec-head">
+        <h2 id="features-title">Everything in Sewzy</h2>
+        <p>Ten things the app does for your shop.</p>
       </div>
-    </section>
-
-    <section class="screens" id="screens" aria-labelledby="screens-title">
-      <div class="wrap">
-        <h2 id="screens-title">Inside the app</h2>
-      </div>
-      <div class="shots">
-        <figure class="shot">
-          <div class="device "><img src="screens/calendar.webp" width="540" height="1169" alt="The calendar: what is due each day, with a short summary of the month."></div>
-          <figcaption>Calendar</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="device "><img src="screens/orders.webp" width="540" height="1169" alt="Orders, in the order to start them, so work finishes on time."></div>
-          <figcaption>Orders</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="device "><img src="screens/order-detail.webp" width="540" height="1169" alt="One order: its stage, the customer, the balance and the measurements."></div>
-          <figcaption>Order details</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="device "><img src="screens/customers.webp" width="540" height="1169" alt="Customers with their phone numbers and open orders."></div>
-          <figcaption>Customers</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <div class="cutline" aria-hidden="true">
-      <svg class="snipper" viewBox="-75 -30 150 60" width="76" height="30" focusable="false">
-        <g class="scissors run">
-          <g class="blade a"><circle r="100" fill="none" stroke="none"/><path d="M0 0 L 86 -10 C 90 -9, 90 -4, 86 -3 L 6 8 Z" class="metal"/><path d="M0 0 L -32 10" class="arm"/><circle cx="-44" cy="14" r="13" class="ring"/></g>
-          <g class="blade b"><circle r="100" fill="none" stroke="none"/><path d="M0 0 L 86 10 C 90 9, 90 4, 86 3 L 6 -8 Z" class="metal"/><path d="M0 0 L -32 -10" class="arm"/><circle cx="-44" cy="-14" r="13" class="ring"/></g>
-          <circle r="5" class="pivot"/>
-        </g>
-      </svg>
-    </div>
-
-    <section class="getapp wrap" aria-labelledby="get-title">
-      <div class="getapp-inner">
-        <h2 id="get-title">Get Sewzy</h2>
-        <div class="store center">
-          <a class="badge" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M5 3.2v17.6l15.2-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.2l10 10M5 20.8l10-10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span><small>Get it on</small>Google Play</span></a>
-          <span class="badge off" aria-label="App Store: coming soon"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon on the</small>App Store</span></span>
+      <div class="index">
+        <ol class="rows">
+        <li class="row r1">
+          <span class="idx" aria-hidden="true">01</span>
+          <div class="row-text"><h3>Customers</h3><p>Every customer with their phone number and open orders. Search by name or phone.</p></div>
+          <div class="device row-phone"><img src="screens/customers.webp" width="540" height="1169" alt="The Customers screen"></div>
+        </li>
+        <li class="row r2">
+          <span class="idx" aria-hidden="true">02</span>
+          <div class="row-text"><h3>Orders and measurements</h3><p>Save each customer's sizes once. Every order keeps its own copy, with photos and the due date.</p></div>
+          <div class="device row-phone"><img src="screens/new-order.webp" width="540" height="1169" alt="Taking a new order for Anitha"></div>
+        </li>
+        <li class="row r3">
+          <span class="idx" aria-hidden="true">03</span>
+          <div class="row-text"><h3>Work in the right order</h3><p>Orders are listed in the order to start them, so work finishes on time.</p></div>
+          <div class="device row-phone"><img src="screens/orders.webp" width="540" height="1169" alt="The Orders screen with the orders to start next"></div>
+        </li>
+        <li class="row r4">
+          <span class="idx" aria-hidden="true">04</span>
+          <div class="row-text"><h3>Reminders on time</h3><p>A morning reminder of what is due, late or waiting, so nothing is forgotten.</p></div>
+          <div class="device row-phone"><img src="screens/calendar.webp" width="540" height="1169" alt="The Calendar screen with what is due each day"></div>
+        </li>
+        <li class="row r5">
+          <span class="idx" aria-hidden="true">05</span>
+          <div class="row-text"><h3>WhatsApp messages</h3><p>Tell customers their order is received or ready, with the bill. You tap send yourself.</p></div>
+          <div class="device row-phone"><img src="screens/order-detail.webp" width="540" height="1169" alt="An order ready to be marked as ready and sent on WhatsApp"></div>
+        </li>
+        <li class="row r6">
+          <span class="idx" aria-hidden="true">06</span>
+          <div class="row-text"><h3>Payments</h3><p>Note the price and the advance. Sewzy works out the balance and shows who still owes.</p></div>
+          <div class="device row-phone"><img src="screens/new-order-measure.webp" width="540" height="1169" alt="Price, advance and the balance on pickup"></div>
+        </li>
+        <li class="row r7">
+          <span class="idx" aria-hidden="true">07</span>
+          <div class="row-text"><h3>Business</h3><p>Money in, money out and profit for each week, month or year, with monthly bills and staff pay.</p></div>
+          <div class="device row-phone"><img src="screens/business.webp" width="540" height="1169" alt="The Business screen with this month’s profit"></div>
+        </li>
+        <li class="row r8">
+          <span class="idx" aria-hidden="true">08</span>
+          <div class="row-text"><h3>Employees</h3><p>Assign orders to your tailors and keep track of what you pay them.</p></div>
+          <div class="device row-phone"><img src="screens/employee.webp" width="540" height="1169" alt="An employee with their orders and pay"></div>
+        </li>
+        <li class="row r9">
+          <span class="idx" aria-hidden="true">09</span>
+          <div class="row-text"><h3>More than one shop</h3><p>Run more than one shop or branch, each with its own customers, orders and money.</p></div>
+          <div class="device row-phone"><img src="screens/shops.webp" width="540" height="1169" alt="Switching between two shops"></div>
+        </li>
+        <li class="row r10">
+          <span class="idx" aria-hidden="true">10</span>
+          <div class="row-text"><h3>Your data stays yours</h3><p>Everything stays on your phone. A backup goes to your own Google Drive, nowhere else.</p></div>
+          <div class="device row-phone"><img src="screens/backup.webp" width="540" height="1169" alt="Backup to your own Google Drive"></div>
+        </li>
+        </ol>
+        <div class="viewer" aria-hidden="true">
+          <div class="device vphone v1"><img src="screens/customers.webp" width="540" height="1169" alt=""></div><div class="device vphone v2"><img src="screens/new-order.webp" width="540" height="1169" alt=""></div><div class="device vphone v3"><img src="screens/orders.webp" width="540" height="1169" alt=""></div><div class="device vphone v4"><img src="screens/calendar.webp" width="540" height="1169" alt=""></div><div class="device vphone v5"><img src="screens/order-detail.webp" width="540" height="1169" alt=""></div><div class="device vphone v6"><img src="screens/new-order-measure.webp" width="540" height="1169" alt=""></div><div class="device vphone v7"><img src="screens/business.webp" width="540" height="1169" alt=""></div><div class="device vphone v8"><img src="screens/employee.webp" width="540" height="1169" alt=""></div><div class="device vphone v9"><img src="screens/shops.webp" width="540" height="1169" alt=""></div><div class="device vphone v10"><img src="screens/backup.webp" width="540" height="1169" alt=""></div>
         </div>
       </div>
     </section>
 
-    <section class="contact wrap" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <a class="mail" href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a>
+    <section class="look" aria-label="Screens from the app">
+      <div class="look-row">
+      <figure><div class="device "><img src="screens/calendar.webp" width="540" height="1169" alt="The Calendar screen of Sewzy"></div><figcaption>Calendar</figcaption></figure>
+      <figure><div class="device "><img src="screens/orders.webp" width="540" height="1169" alt="The Orders screen of Sewzy"></div><figcaption>Orders</figcaption></figure>
+      <figure><div class="device "><img src="screens/business.webp" width="540" height="1169" alt="The Business screen of Sewzy"></div><figcaption>Business</figcaption></figure>
+      <figure><div class="device "><img src="screens/employee.webp" width="540" height="1169" alt="The Employees screen of Sewzy"></div><figcaption>Employees</figcaption></figure>
+      <figure><div class="device "><img src="screens/shops.webp" width="540" height="1169" alt="The Your shops screen of Sewzy"></div><figcaption>Your shops</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap story-band" aria-labelledby="story-title">
+      <h2 id="story-title">It started with one tailoring shop: my mom's.</h2>
+      <div>
+        <p>She found it hard to keep track of payments, and harder still to keep track of measurements. Sewzy was built for her shop first.</p>
+        <a class="arrow-link" href="story.html">Read my story</a>
+      </div>
+    </section>
+
+    <section class="wrap get" aria-labelledby="get-title">
+      <h2 id="get-title">Get Sewzy</h2>
+      <div>
+        <p>For Android phones. iPhone is coming soon.</p>
+        <div class="store ">
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.sewzy.app"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M5 3.2v17.6l15.2-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.2l10 10M5 20.8l10-10" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span><small>Get it on</small>Google Play</span></a>
+      <span class="badge soon" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span>
+    </div>
+        <p class="contact">Questions? Write to <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a></p>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <a class="brand small" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Sewzy</a>
-      <a href="story.html">My story</a>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a>
-      <span>© 2026 Sewzy</span>
+    <div class="wrap foot">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Sewzy</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="story.html">My story</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a>
+      </nav>
+      <span class="copy">© 2026 Sewzy</span>
     </div>
   </footer>
 </body>
