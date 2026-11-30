@@ -81,11 +81,12 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
 
 - **No shadows.** Phone frames are flat: dark frame, 1.5 px inner edge, punch-hole camera.
 - **No rounded cards.** The structure comes from 1 px rules: ink under the nav, the hero text and section heads; line colour between rows.
-- **Motion:** one signature scroll effect, the **horizontal swipe**, plus the scroll tag. All CSS. **No 3D:** the owner tried 3D spinning phones and asked to remove them.
+- **Motion:** the hero phones swapping places (above), the horizontal swipe of the feature cards, and the scroll tag. All CSS. **No full spins:** the owner rejected phones spinning all the way round.
   - **Desktop (1000 px and up, where `animation-timeline: view()` is supported):**
     - The features section `.hs` is 340vh tall and names a view timeline `--hs`.
     - Inside it, `.hs-sticky` sticks to the top at 100vh and holds the section heading and the row of 10 cards.
-    - As you scroll down, the card row (`.hs-track`, `width: max-content`) slides left with `animation-timeline: --hs; animation-range: contain 0% contain 100%`, from the page's left margin until the last card meets the right margin.
+    - As you scroll down, the card row (`.hs-track`, `width: max-content`) slides left with `animation-timeline: --hs; animation-range: contain 0% contain 100%`.
+    - **The cards stay inside the content width** (the same width as the rule above them). The track sits in `.wrap > .hs-window { overflow: hidden }` and moves from `translateX(0)` to `translateX(calc(-100% + min(1232px, 100vw - 48px)))`. The first card starts at the rule's left edge, the last card ends at its right edge, and nothing goes off the screen on either side. The owner asked for this.
     - A 2 px progress line under the cards fills from left to right on the same timeline.
   - **Phones, and browsers without scroll timelines:** the same cards sit in a normal sideways swipe row (`overflow-x: auto`, `scroll-snap-type: x mandatory`), with the next card peeking in from the edge.
   - With reduced motion, the desktop effect is off and the plain swipe row is used.
@@ -100,7 +101,14 @@ The owner picked a **fashion-house, editorial** look: light, big elegant type, g
      - a 1 px ink rule
      - the subline (muted)
      - the store badges
-   - **Right:** a tall lilac panel with the Order details phone (rotated −4°, cropped by the bottom edge) and a small white "Order details" caption.
+   - **Right:** a tall lilac panel with **two overlapping phones** (Orders and Order details) that **take turns coming to the front**, like shuffling two cards. This is a 12 s loop, and the second phone is delayed by 6 s.
+     - Both phones **face left, towards the headline** (`rotateY(-16deg)` to `rotateY(-26deg)`, a slight `rotateZ` lean, `perspective: 1200px`, `transform-style: preserve-3d`).
+     - The front phone sits at `translate3d(-16%, 0, 60px)`. The back phone sits behind and to the right at `translate3d(24%, -6%, -160px) scale(.94)`.
+     - While waiting, each phone **drifts gently**: a few degrees more turn and a slight rise, then back.
+     - To swap, the front phone swings out to the right and behind, while the back one comes round from the left to the front. **Never a full rotation.**
+     - Each phone has a thin side edge on its right.
+     - With reduced motion, they rest still in the front and back positions.
+     - The owner approved this exact motion: see `reference/hero-shuffle.gif` and copy the `@keyframes shuffle` from `reference/style.css`.
 3. **Feature cards** (`#features`):
    - Head: "Everything in Sewzy" (`clamp(34px, 4.8vw, 60px)`) with "Ten things the app does for your shop." on the right, then a 1 px ink rule.
    - **10 cards in one horizontal row** (see Motion). Each card is 340 px wide on desktop and up to 78vw on phones. A card has:
