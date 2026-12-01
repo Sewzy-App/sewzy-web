@@ -1,0 +1,5 @@
+# GitHub Pages settings. Working notes and reference files stay in the repo
+# but are not put on the website.
+exclude:
+  - CLAUDE.md
+  - reference/
