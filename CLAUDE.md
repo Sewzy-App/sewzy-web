@@ -190,15 +190,15 @@ The browser's own scroll bar is replaced by a quiet measuring tape on the right 
   ```html
   <div class="scrolltape" aria-hidden="true"><div class="tape-strip"></div><span class="ptr" title="Drag to scroll"><i class="tri"></i><span class="lens"><span class="zoom"><span class="copy"></span></span></span></span></div>
   ```
-- **The tape's length matches the page.** `tape.js` draws an SVG tape (24 px wide) the height of the window.
+- **The tape's length matches the page.** `tape.js` draws an SVG tape (36 px wide on screens 760 px and wider, 28 px on phones) the height of the window.
   - Total centimetres = page height ÷ 37.8 px (the CSS centimetre), with a minimum of 5. So a long page reads to a high number and a short one to a low number. Today the home page is about 115 cm, My story about 54 cm and Privacy about 60 cm.
   - Numbers appear every 1, 2, 5, 10, 20, 25, 50, 100 or 200 cm, whichever keeps them at least 26 px apart.
   - Millimetre ticks show when there's room; otherwise half-centimetre ticks.
   - The tape is redrawn on resize and whenever the page height changes (ResizeObserver).
-- **The tape is very light:** hairline ticks at 9–18% ink, and numbers 6 px at 30% ink. The owner asked for it to be light grey and thin.
-- **The pointer:** a small **black triangle** (8×10 px) pointing at the tape. It moves from top to bottom as you scroll.
-- **The glass:** a 34 px circle (radius 17) to the right of the triangle, **centred on the tape numbers** (x = 6 of the 24 px tape), that shows the tape **magnified 1.4×**. The owner asked for it centred on the numbers and 2 px larger in radius (1 Dec).
-  - `.copy` holds a second copy of the tape SVG. `tape.js` sets `copy.style.top = -(pointerY − 17)px` on every scroll, so the enlarged copy stays exactly lined up with the tape under the glass.
+- **The tape is light but readable:** 1 px ticks at 10–22% ink, numbers 9 px at 38% ink (7.5 px on phones). Labels stay at least 36 px apart. The owner first asked for it light and thin, then (2 Dec) for everything a bit larger.
+- **The pointer:** a **black triangle** (12×15 px, 10×13 on phones) pointing at the tape. It moves from top to bottom as you scroll.
+- **The glass:** a 44 px circle (38 px on phones) to the right of the triangle, **centred on the tape numbers** (the number column, about x = 10 of the 36 px tape), that shows the tape **magnified 1.4×**, so the current number sits in the middle of the glass. Made larger with the rest of the tape on 2 Dec.
+  - `.copy` holds a second copy of the tape SVG. `tape.js` sets `copy.style.top = -(pointerY − glassHeight/2)px` on every scroll, so the enlarged copy stays exactly lined up with the tape under the glass.
   - The magnified ticks and numbers are darker.
   - **Liquid-glass look, with no hard outline:**
     - a white radial fill
@@ -209,12 +209,12 @@ The browser's own scroll bar is replaced by a quiet measuring tape on the right 
     - a small shine
     - red and blue `drop-shadow` ghosts on the magnified tape
 - **Interactive:**
-  - **Drag** the triangle or the glass up and down to scroll. The grab area is 46×36 px, using pointer events, so it works with a mouse and a finger.
+  - **Drag** the triangle or the glass up and down to scroll. The grab area is 69×54 px, using pointer events, so it works with a mouse and a finger.
   - **Tap or click anywhere on the tape** to jump there.
   - Dragging uses `behavior: 'instant'`, so the page follows the finger exactly.
   - While dragging, the glass grows slightly.
 - **Safe fallback:** `tape.js` adds `has-tape` to `<html>`, and only then is the browser's scroll bar hidden. Without the script, the normal scroll bar stays.
-- On phones the glass is 32 px.
+- On phones the tape is 28 px wide and the glass 38 px.
 - See `reference/tape-drag.gif` and `reference/tape-lens.gif`.
 
 ## Exact text
@@ -315,3 +315,19 @@ This folder is its own Git repo (`Sewzy-website`), separate from the app repo (`
 2. Go to Settings → Pages, deploy from branch `main`, folder `/ (root)`.
 3. The site goes live at `https://sewzy-app.github.io/sewzy-web/`. The privacy URL for the Play Console is `…/privacy.html`.
 4. Commit or push only when the owner asks.
+
+## Update 2 Dec 2026 (approved changes, already in the files)
+- **Pages:** 4 now: `index.html`, `story.html`, `suggestions.html` (new), `privacy.html`.
+- **Top menu:** Home · Features · My story · Suggestions · Privacy policy (current page underlined, `aria-current="page"`). On screens under 760 px the links fold into a **Menu** button (`<details class="menu">`, no script). Footer links: My story · Suggestions · Privacy policy · email.
+- **Hero:** no more shuffling. One phone in front plays a short tour of the app (Calendar → Orders → one order, about 3.5 s each, the next screen slides up and fades in) with three small progress dots under it; a second, smaller phone rests behind it (the measurements PDF). Both float gently and face the headline; nothing leaves the lilac panel. `prefers-reduced-motion`: no float, the first screen only.
+- **Screenshots:** all `screens/*.webp` re-taken from the latest app design (pink for money, clear red for late, Meera Tailors sample data). New: `family.webp`, `share.webp`.
+- **Feature cards:** card 07 is now "Know your real profit"; card 10 is now "Family together" (family members share one phone number). Backup moved to its own section below.
+- **New section after the cards: "Your shop's data stays yours"**: works without internet · backup to your own Google Drive · a copy in Google Sheets · nobody else can see it. Must match the privacy policy (Drive + Sheets, `drive.file`).
+- **My story** rewritten in 6 numbered chapters (it is a real sequence): The shop · The notebook · What went wrong · Building it with her (her 4 rules as a dashed list) · What changed (with the order screen) · Now for your shop too (links to Suggestions). No "boutique" anywhere.
+- **Suggestions page:** a form that opens the visitor's email app (`<form action="mailto:sewzy.dev@gmail.com" method="get" enctype="text/plain">`, radio `subject` + textarea `body`; no script, nothing stored). Right column: what a good suggestion tells.
+- **Tape:** the `.wrap` gets 40 px (phone) / 60 px (wider) right padding while the tape is on, so text never sits under it.
+
+- **Grid (2 Dec, second pass):** one content width with **equal margins on both sides**: 36 px on phones, 56 px from 760 px, 80 px from 1200 px (variable `--m`; the right margin also clears the tape). Content is at most 1280 px. From 1000 px the page uses **12 columns with 24 px gutters**: every two-part section (hero, data, story band, Get Sewzy, Suggestions) splits **columns 1–7 + 8–12**; the reading pages (My story, Privacy) sit on **columns 3–10**, privacy headings on 3–4 and text on 5–10. Section spacing is one value, `--sec`: 64 px on phones, 96 px wider. Don't add other column ratios.
+- Feature cards have no numbers (they are not a sequence). "Ten things the app does for your shop." sits under its heading.
+- Footer copyright uses class `copyright` (the tape owns `.copy`).
+- Privacy policy date: 2 December 2026.

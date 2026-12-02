@@ -15,11 +15,8 @@
   <div class="scrolltape" aria-hidden="true"><div class="tape-strip"></div><span class="ptr" title="Drag to scroll"><i class="tri"></i><span class="lens"><span class="zoom"><span class="copy"></span></span></span></span></div>
   <header class="nav wrap">
     <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Sewzy</a>
-    <nav class="links" aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="story.html">My story</a>
-      <a href="privacy.html">Privacy policy</a>
-    </nav>
+    <nav class="links" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="index.html#features">Features</a><a href="story.html">My story</a><a href="suggestions.html">Suggestions</a><a href="privacy.html">Privacy policy</a></nav>
+    <details class="menu"><summary aria-label="Menu">Menu</summary><nav aria-label="Main, small screens"><a href="index.html" aria-current="page">Home</a><a href="index.html#features">Features</a><a href="story.html">My story</a><a href="suggestions.html">Suggestions</a><a href="privacy.html">Privacy policy</a></nav></details>
     <a class="nav-get" href="https://play.google.com/store/apps/details?id=com.sewzy.app">Get the app</a>
   </header>
 
@@ -37,8 +34,15 @@
       </div>
       <figure class="hero-panel">
         <div class="duo">
-          <div class="device hero-phone hp-a"><img src="screens/orders.webp" width="540" height="1169" alt="The Orders screen in Sewzy, with the orders to start next"></div>
-          <div class="device hero-phone hp-b"><img src="screens/order-detail.webp" width="540" height="1169" alt="An order in Sewzy: Anitha, Salwar, due 22 November, with her measurements"></div>
+          <div class="device hero-phone hp-b"><img src="screens/share.webp" width="540" height="1169" alt="" loading="lazy"></div>
+          <div class="device hero-phone hp-a">
+            <div class="reel" role="img" aria-label="Sewzy on a phone: the Calendar, the Orders list and one order with its measurements">
+              <img src="screens/calendar.webp" width="540" height="1169" alt="">
+              <img src="screens/orders.webp" width="540" height="1169" alt="">
+              <img src="screens/order-detail.webp" width="540" height="1169" alt="">
+            </div>
+            <ol class="reel-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+          </div>
         </div>
       </figure>
     </section>
@@ -55,63 +59,53 @@
               <ol class="hs-track">
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/customers.webp" width="540" height="1169" alt="The Customers screen"></div></div>
-            <span class="idx">01</span>
             <h3>Customers</h3>
             <p>Every customer with their phone number and open orders. Search by name or phone.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/new-order.webp" width="540" height="1169" alt="Taking a new order for Anitha"></div></div>
-            <span class="idx">02</span>
             <h3>Orders and measurements</h3>
             <p>Save each customer's sizes once. Every order keeps its own copy, with photos and the due date.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/orders.webp" width="540" height="1169" alt="The Orders screen with the orders to start next"></div></div>
-            <span class="idx">03</span>
             <h3>Work in the right order</h3>
             <p>Orders are listed in the order to start them, so work finishes on time.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/calendar.webp" width="540" height="1169" alt="The Calendar screen with what is due each day"></div></div>
-            <span class="idx">04</span>
             <h3>Reminders on time</h3>
             <p>A morning reminder of what is due, late or waiting, so nothing is forgotten.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/order-detail.webp" width="540" height="1169" alt="An order ready to be marked as ready and sent on WhatsApp"></div></div>
-            <span class="idx">05</span>
             <h3>WhatsApp messages</h3>
             <p>Tell customers their order is received or ready, with the bill. You tap send yourself.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/new-order-measure.webp" width="540" height="1169" alt="Price, advance and the balance on pickup"></div></div>
-            <span class="idx">06</span>
             <h3>Payments</h3>
             <p>Note the price and the advance. Sewzy works out the balance and shows who still owes.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/business.webp" width="540" height="1169" alt="The Business screen with this month’s profit"></div></div>
-            <span class="idx">07</span>
-            <h3>Business</h3>
-            <p>Money in, money out and profit for each week, month or year, with monthly bills and staff pay.</p>
+            <h3>Know your real profit</h3>
+            <p>See what came in, what went out and who still owes you, for each week, month or year. Monthly bills and staff pay included.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/employee.webp" width="540" height="1169" alt="An employee with their orders and pay"></div></div>
-            <span class="idx">08</span>
             <h3>Employees</h3>
             <p>Assign orders to your tailors and keep track of what you pay them.</p>
           </li>
           <li class="card">
             <div class="card-shot"><div class="device "><img src="screens/shops.webp" width="540" height="1169" alt="Switching between two shops"></div></div>
-            <span class="idx">09</span>
             <h3>More than one shop</h3>
             <p>Run more than one shop or branch, each with its own customers, orders and money.</p>
           </li>
           <li class="card">
-            <div class="card-shot"><div class="device "><img src="screens/backup.webp" width="540" height="1169" alt="Backup to your own Google Drive"></div></div>
-            <span class="idx">10</span>
-            <h3>Your data stays yours</h3>
-            <p>Everything stays on your phone. A backup goes to your own Google Drive, nowhere else.</p>
+            <div class="card-shot"><div class="device "><img src="screens/family.webp" width="540" height="1169" alt="Customers with family members shown under one person"></div></div>
+            <h3>Family together</h3>
+            <p>A child or anyone without a phone joins a family member's number, with their own measurements and orders.</p>
           </li>
               </ol>
             </div>
@@ -119,6 +113,16 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="wrap data" aria-labelledby="data-title">
+      <h2 id="data-title">Your shop's data stays yours</h2>
+      <ul class="data-list">
+        <li><b>Works without internet</b>Everything is saved on your phone, so the shop keeps running when the network does not.</li>
+        <li><b>Backup to your own Google Drive</b>Every night or with one tap. On a new phone, one tap brings everything back.</li>
+        <li><b>A copy in Google Sheets</b>See your orders and payments on a computer, or share them with your accountant.</li>
+        <li><b>Nobody else can see it</b>No server and no account with us. Sewzy can only open the files it made in your Drive.</li>
+      </ul>
     </section>
 
     <section class="wrap story-band" aria-labelledby="story-title">
@@ -147,10 +151,11 @@
       <a class="brand" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Sewzy</a>
       <nav class="foot-links" aria-label="Footer">
         <a href="story.html">My story</a>
+        <a href="suggestions.html">Suggestions</a>
         <a href="privacy.html">Privacy policy</a>
         <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a>
       </nav>
-      <span class="copy">© 2026 Sewzy</span>
+      <span class="copyright">© 2026 Sewzy</span>
     </div>
   </footer>
 </body>

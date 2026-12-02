@@ -11,35 +11,36 @@
   var ptr = root.querySelector('.ptr');
   var lens = root.querySelector('.lens');
   var CM = 37.8;          // CSS pixels in one centimetre
-  var PAD = 22;           // space above and below the tape
-  var W = 24;             // tape width
+  var PAD = 28;           // space above and below the tape
+  var W = 36;             // tape width
   var h = 0, usable = 0, maxScroll = 1, y = PAD, ticking = false;
 
   function draw() {
     h = window.innerHeight;
+    W = window.innerWidth < 760 ? 28 : 36;   // a little narrower on phones so it stays off the text
     usable = h - 2 * PAD;
     maxScroll = Math.max(1, doc.scrollHeight - h);
     var total = Math.max(5, Math.round(doc.scrollHeight / CM));   // a longer page gives a longer tape
     var per = usable / total;                                       // tape pixels per centimetre
     var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200];
     var every = steps[steps.length - 1];
-    for (var i = 0; i < steps.length; i++) { if (steps[i] * per >= 26) { every = steps[i]; break; } }
-    var mm = per / 10 >= 3, half = !mm && per / 2 >= 4;
+    for (var i = 0; i < steps.length; i++) { if (steps[i] * per >= 36) { every = steps[i]; break; } }
+    var mm = per / 10 >= 4, half = !mm && per / 2 >= 6;
     var s = '';
     for (var c = 0; c <= total; c++) {
       var ty = (PAD + c * per).toFixed(1);
       var labelled = c % every === 0;
-      s += '<line x1="' + (labelled ? 12 : 16) + '" y1="' + ty + '" x2="' + W + '" y2="' + ty + '" class="' + (labelled ? 'tl' : 'tm') + '"/>';
-      if (labelled && c > 0) s += '<text x="10" y="' + (+ty + 2).toFixed(1) + '" class="tn">' + c + '</text>';
+      s += '<line x1="' + (labelled ? W * 0.5 : W * 0.67).toFixed(1) + '" y1="' + ty + '" x2="' + W + '" y2="' + ty + '" class="' + (labelled ? 'tl' : 'tm') + '"/>';
+      if (labelled && c > 0) s += '<text x="' + (W * 0.42).toFixed(1) + '" y="' + (+ty + 3).toFixed(1) + '" class="tn">' + c + '</text>';
       if (c < total) {
         if (mm) {
           for (var k = 1; k < 10; k++) {
             var my = (PAD + (c + k / 10) * per).toFixed(1);
-            s += '<line x1="' + (k === 5 ? 16 : 19) + '" y1="' + my + '" x2="' + W + '" y2="' + my + '" class="ts"/>';
+            s += '<line x1="' + (k === 5 ? W * 0.67 : W * 0.8).toFixed(1) + '" y1="' + my + '" x2="' + W + '" y2="' + my + '" class="ts"/>';
           }
         } else if (half) {
           var hy = (PAD + (c + 0.5) * per).toFixed(1);
-          s += '<line x1="19" y1="' + hy + '" x2="' + W + '" y2="' + hy + '" class="ts"/>';
+          s += '<line x1="' + (W * 0.8).toFixed(1) + '" y1="' + hy + '" x2="' + W + '" y2="' + hy + '" class="ts"/>';
         }
       }
     }

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suggestions · Sewzy</title>
+  <meta name="description" content="Send an idea or a problem to the maker of Sewzy, the simple app for tailoring shops.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="tape.js" defer></script>
+</head>
+<body>
+  <div class="scrolltape" aria-hidden="true"><div class="tape-strip"></div><span class="ptr" title="Drag to scroll"><i class="tri"></i><span class="lens"><span class="zoom"><span class="copy"></span></span></span></span></div>
+  <header class="nav wrap">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">Sewzy</a>
+    <nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="story.html">My story</a><a href="suggestions.html" aria-current="page">Suggestions</a><a href="privacy.html">Privacy policy</a></nav>
+    <details class="menu"><summary aria-label="Menu">Menu</summary><nav aria-label="Main, small screens"><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="story.html">My story</a><a href="suggestions.html" aria-current="page">Suggestions</a><a href="privacy.html">Privacy policy</a></nav></details>
+    <a class="nav-get" href="https://play.google.com/store/apps/details?id=com.sewzy.app">Get the app</a>
+  </header>
+
+ 
+  <main>
+    <div class="wrap page-title">
+      <h1>Suggestions</h1>
+      <p class="kicker">Tell me what would make Sewzy better for your shop.</p>
+    </div>
+
+    <div class="wrap suggest">
+      <form action="mailto:sewzy.dev@gmail.com" method="get" enctype="text/plain">
+        <fieldset class="kinds">
+          <legend>What is it about?</legend>
+          <label><input type="radio" name="subject" value="Sewzy: an idea" checked><span>An idea</span></label>
+          <label><input type="radio" name="subject" value="Sewzy: something is not working"><span>Something is not working</span></label>
+          <label><input type="radio" name="subject" value="Sewzy: something I like"><span>Something I like</span></label>
+        </fieldset>
+        <label class="field-l">Your message
+          <small>What were you trying to do, and what happened? Which screen?</small>
+          <textarea name="body" required placeholder="For example: I want to see all blouses due this week in one list."></textarea>
+        </label>
+        <button class="send" type="submit">Send by email</button>
+        <p class="note">This opens your email app with the message ready. Nothing is stored on this website. Add your name and shop at the end if you want a reply.</p>
+      </form>
+
+      <aside class="ideas" aria-labelledby="ideas-title">
+        <h2 id="ideas-title">Good suggestions tell</h2>
+        <ul>
+          <li><b>What you wanted to do</b>Like "send a reminder to everyone who owes money".</li>
+          <li><b>Where you were</b>The screen name, like Orders or Calendar.</li>
+          <li><b>How often it happens</b>Every day, or once in a while.</li>
+        </ul>
+        <p class="note">Prefer to write directly? <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Sewzy</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="story.html">My story</a>
+        <a href="suggestions.html" aria-current="page">Suggestions</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="mailto:sewzy.dev@gmail.com">sewzy.dev@gmail.com</a>
+      </nav>
+      <span class="copyright">© 2026 Sewzy</span>
+    </div>
+  </footer>
+</body>
+</html>
