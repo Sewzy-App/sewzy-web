@@ -333,3 +333,62 @@ html.has-tape .ptr { display: block; }
   .hs-track { animation: none !important; overflow-x: auto !important; width: auto !important; scroll-snap-type: x mandatory !important; }
   .hs-progress { display: none !important; }
 }
+
+/* Story: one-line drawing under each chapter label (5 Dec) */
+.ch-art { display: block; width: 240px; max-width: 70%; height: auto; margin: 14px 0 28px; }
+@media (max-width: 759px) { .ch-art { width: 200px; margin: 12px 0 22px; } }
+
+/* Story drawings: small looping movements (CSS only). Reduced motion: everything stays still. */
+@keyframes a-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes a-swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes a-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes a-twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.6); opacity: .4; } }
+@keyframes a-blink { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes a-drift { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-8px, 3px) rotate(-7deg); } }
+@keyframes a-earring { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes a-tap { 0%, 60%, 100% { transform: translate(0, 0); } 70% { transform: translate(-3px, -1px); } 80% { transform: translate(0, 0); } 88% { transform: translate(-3px, -1px); } }
+@keyframes a-beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 28% { transform: scale(1.06); } }
+@keyframes a-thread { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ch-art g[class^="a-"], .ch-art g[class*=" a-"], .ch-art circle { transform-box: view-box; }
+  .ch-art .a-sway { animation: a-sway 4.5s ease-in-out infinite; }
+  .ch-art .a-swing { animation: a-swing 3.2s ease-in-out infinite; }
+  .ch-art .a-float1 { animation: a-float 3.6s ease-in-out infinite; }
+  .ch-art .a-float2 { animation: a-float 4.2s ease-in-out -1s infinite; }
+  .ch-art .a-float3 { animation: a-float 3s ease-in-out -2s infinite; }
+  .ch-art .a-twinkle { transform-box: fill-box; transform-origin: center !important; animation: a-twinkle 2.4s ease-in-out infinite; }
+  .ch-art .a-blink { animation: a-blink 2.4s ease-in-out infinite; }
+  .ch-art .d2 { animation-delay: -1.2s; } .ch-art .d3 { animation-delay: -.8s; } .ch-art .d1 { animation-delay: -1.6s; }
+  .ch-art .a-drift { animation: a-drift 5s ease-in-out infinite; }
+  .ch-art .a-earring { animation: a-earring 2.6s ease-in-out infinite; }
+  .ch-art .a-tap { animation: a-tap 2.8s ease-in-out infinite; }
+  .ch-art .a-beat { animation: a-beat 1.6s ease-in-out infinite; }
+  .ch-art .a-thread { animation: a-thread 2s linear infinite; }
+  .ch-art .a-loop { animation: a-sway 3.4s ease-in-out infinite; }
+}
+
+/* ---------- Feature cards on phones: show that the row swipes (5 Dec) ---------- */
+/* a label with a nudging arrow, a fade on the right edge, and a line that fills as you swipe */
+.sec-head .swipe-hint { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 16px; font-weight: 700; color: var(--purple); }
+.swipe-hint svg { flex: none; }
+@keyframes nudge { 0%, 55%, 100% { transform: translateX(0); } 70% { transform: translateX(6px); } 85% { transform: translateX(0); } }
+.hs-window { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+@media (max-width: 999px) { .card { width: min(70vw, 330px); } }
+.swipe-bar { display: none; }
+@supports (animation-timeline: scroll()) {
+  .features { timeline-scope: --cards; }
+  .hs-track { scroll-timeline: --cards x; }
+  .swipe-bar { display: block; position: relative; height: 2px; margin: 18px 0 0; background: var(--line); }
+  .swipe-bar span { position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: grow-bar linear both; animation-timeline: --cards; }
+  @keyframes grow-bar { from { transform: scaleX(.12); } to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: no-preference) { .swipe-hint svg { animation: nudge 2.4s ease-in-out infinite; } }
+/* desktop with the sideways scroll: the cue is not needed */
+@media (min-width: 1000px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .swipe-hint, .swipe-bar { display: none; }
+      .hs-window { -webkit-mask-image: none; mask-image: none; }
+    }
+  }
+}

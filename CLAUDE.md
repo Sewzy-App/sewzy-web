@@ -331,3 +331,8 @@ This folder is its own Git repo (`Sewzy-website`), separate from the app repo (`
 - Feature cards have no numbers (they are not a sequence). "Ten things the app does for your shop." sits under its heading.
 - Footer copyright uses class `copyright` (the tape owns `.copy`).
 - Privacy policy date: 2 December 2026.
+
+## Update 5 Dec 2026 (approved changes, already in the files)
+- **My story drawings:** each of the 6 chapters has a line drawing (`<svg class="ch-art">`) right under its chapter label: 1 shop front, 2 open notebook, 3 a dress made of puzzle pieces with one piece missing, 4 a woman with a bun holding a phone, 5 a phone with a line ending in a heart, 6 three shops joined by a thread. Smooth ink lines (#1E1B26), with the shapes filled in brand shades (#E6DCF7, #CDB9F0, #A68AD9) shifted 3 px off the line. Small looping CSS movements (plant sways, blouse swings, heart beats, piece drifts…), all inside `prefers-reduced-motion: no-preference`. No script.
+- **Chapter 3 is now "One missing number"** (a missing or wrong measurement means a garment that does not fit; money slips the same way). Keep this text as it is in `story.html`.
+- **Feature cards on phones:** a purple "Swipe to see all 10" label with a nudging arrow, a fade on the right edge with the next card peeking in (cards 70vw), and a thin bar under the cards that fills as you swipe (CSS scroll timeline). Hidden on desktop, where the cards slide with scrolling.
