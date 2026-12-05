@@ -28,7 +28,7 @@ figure { margin: 0; }
    margin (--m): 36px on phones, 56px on tablets, 80px from 1200px. The right margin also keeps text clear of the tape.
    content: at most 1280px wide. columns: 12, gutter 24px. Two-part sections split 7 + 5 (columns 1-7 and 8-12).
    Reading pages (story, privacy) sit on columns 3-10. Section spacing (--sec): 64px phones, 96px wider. */
-:root { --m: 36px; --sec: 64px; --gut: 24px; }
+:root { --m: 36px; --sec: 64px; --gut: 24px; --head-h: 116px; }
 @media (min-width: 760px) { :root { --m: 56px; --sec: 96px; } }
 @media (min-width: 1200px) { :root { --m: 80px; } }
 .wrap { position: relative; max-width: calc(1280px + 2 * var(--m)); margin-left: auto; margin-right: auto; padding-left: var(--m); padding-right: var(--m); box-sizing: border-box; }
@@ -369,7 +369,7 @@ html.has-tape .ptr { display: block; }
 
 /* ---------- Feature cards on phones and tablets: a stack of cards (5 Dec) ---------- */
 /* Under 1000 px the cards stand in one column. Each one sticks near the top of the screen and
-   the next card slides up over it, so they pile up like a stack, each peeking out 10 px.
+   the next card slides up over it and covers it fully (no lines peek out above).
    The covered card shrinks back a little (scroll-driven, only when motion is allowed). No script. */
 .sec-head .swipe-hint { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 16px; font-weight: 700; color: var(--purple); }
 .swipe-hint svg { flex: none; }
@@ -378,18 +378,25 @@ html.has-tape .ptr { display: block; }
 @media (max-width: 999px) {
   .sec-head .swipe-hint { display: none; }
   .hs-window { overflow: visible; }
+  /* the heading stays on screen while the cards stack under it */
+  .hs-sticky > .sec-head { position: sticky; top: 0; z-index: 3; background: var(--white); padding-top: 18px; }
   .hs-track { display: block; overflow: visible; scroll-snap-type: none; padding: 32px 0 0; }
   .card {
-    position: sticky; top: calc(20px + var(--i) * 10px);
+    position: sticky; top: calc(var(--head-h) + 14px);
     width: auto; max-width: 520px; margin: 0 auto 28px; padding: 14px 0 22px;
-    background: var(--white); border-top: 1px solid var(--ink); transform-origin: 50% 0;
+    background: var(--white); transform-origin: 50% 0;
   }
   .card:last-child { margin-bottom: 0; }
-  .card-shot { aspect-ratio: auto; height: min(48svh, 440px); }
-  .card-shot .device { width: calc(min(48svh, 440px) * .5); transform: translateY(12%); }
+  /* a soft white fade above each card, so its top edge is not hard as it slides over the one before */
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: -30px; height: 30px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--white)); }
+  .card-shot { aspect-ratio: auto; height: min(40svh, 420px); }
+  .card-shot .device { width: calc(min(40svh, 420px) * .5); transform: translateY(12%); }
+  /* the heading is taller where its text wraps, so the cards stop lower; tiny phones get a shorter panel */
+  @media (max-width: 389px) { :root { --head-h: 146px; } }
+  @media (max-width: 359px) { :root { --head-h: 178px; } .card-shot { height: 30svh; } .card-shot .device { width: 15svh; } }
+  @media (min-width: 760px) { :root { --head-h: 130px; } }
   .card h3 { margin-top: 14px; }
-  .card:nth-child(1) { --i: 0; } .card:nth-child(2) { --i: 1; } .card:nth-child(3) { --i: 2; } .card:nth-child(4) { --i: 3; } .card:nth-child(5) { --i: 4; }
-  .card:nth-child(6) { --i: 5; } .card:nth-child(7) { --i: 6; } .card:nth-child(8) { --i: 7; } .card:nth-child(9) { --i: 8; } .card:nth-child(10) { --i: 9; }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .hs-track { timeline-scope: --k2, --k3, --k4, --k5, --k6, --k7, --k8, --k9, --k10; }
@@ -401,7 +408,7 @@ html.has-tape .ptr { display: block; }
       .card:nth-child(1) { animation-timeline: --k2; } .card:nth-child(2) { animation-timeline: --k3; } .card:nth-child(3) { animation-timeline: --k4; }
       .card:nth-child(4) { animation-timeline: --k5; } .card:nth-child(5) { animation-timeline: --k6; } .card:nth-child(6) { animation-timeline: --k7; }
       .card:nth-child(7) { animation-timeline: --k8; } .card:nth-child(8) { animation-timeline: --k9; } .card:nth-child(9) { animation-timeline: --k10; }
-      @keyframes stack-back { from { transform: scale(1); } to { transform: scale(.93); } }
+      @keyframes stack-back { from { transform: scale(1); } to { transform: scale(.9); } }
     }
   }
 }
@@ -413,5 +420,42 @@ html.has-tape .ptr { display: block; }
       .sec-head .swipe-hint { display: none; }
       .hs-window { -webkit-mask-image: none; mask-image: none; }
     }
+  }
+}
+
+/* ---------- Back to top (5 Dec): a small glass button beside the tape, in the same look as its magnifier ---------- */
+/* A plain link to the top of the page (no script). It fades in once you have scrolled a little. */
+.to-top {
+  position: fixed; right: 50px; bottom: 22px; z-index: 49; width: 52px; height: 52px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--ink); text-decoration: none; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 55%, rgba(244, 240, 252, 0.85) 100%);
+  -webkit-backdrop-filter: blur(3px) saturate(180%); backdrop-filter: blur(3px) saturate(180%);
+  box-shadow:
+    inset 2px 2px 1.5px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 3px rgba(106, 63, 181, 0.18),
+    inset 3px 0 4px -1px rgba(255, 40, 120, 0.28),
+    inset -3px 0 4px -1px rgba(0, 170, 255, 0.28),
+    0 8px 18px rgba(22, 19, 31, 0.12);
+  transition: transform .15s ease;
+}
+.to-top::before { /* the same thin rainbow ring as the tape's glass */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 210deg, rgba(255, 60, 140, 0.45), rgba(255, 210, 90, 0.3), rgba(90, 220, 255, 0.45), rgba(150, 110, 255, 0.4), rgba(255, 60, 140, 0.45));
+  -webkit-mask: radial-gradient(circle, transparent 78%, #000 92%, transparent 100%); mask: radial-gradient(circle, transparent 78%, #000 92%, transparent 100%);
+}
+.to-top::after { /* glass shine */
+  content: ""; position: absolute; left: 9px; top: 7px; width: 16px; height: 7px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)); transform: rotate(-28deg);
+}
+.to-top i { display: block; width: 14px; height: 11px; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); } /* the tape's black pointer, turned to point up */
+.to-top:hover { transform: scale(1.06); }
+.to-top:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+@media (max-width: 759px) { .to-top { right: 38px; bottom: 18px; width: 48px; height: 48px; } }
+@supports (animation-timeline: scroll()) {
+  .to-top { animation: to-top-in linear both; animation-timeline: scroll(root); animation-range: 240px 420px; }
+  @keyframes to-top-in { from { opacity: 0; visibility: hidden; transform: translateY(10px); } to { opacity: 1; visibility: visible; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes to-top-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
   }
 }
