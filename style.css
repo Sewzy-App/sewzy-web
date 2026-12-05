@@ -330,7 +330,7 @@ html.has-tape .ptr { display: block; }
   .reel img:first-child { opacity: 1; }
   .hs { height: auto !important; }
   .hs-sticky { position: relative !important; height: auto !important; }
-  .hs-track { animation: none !important; overflow-x: auto !important; width: auto !important; scroll-snap-type: x mandatory !important; }
+  @media (min-width: 1000px) { .hs-track { animation: none !important; overflow-x: auto !important; width: auto !important; scroll-snap-type: x mandatory !important; } }
   .hs-progress { display: none !important; }
 }
 
@@ -367,27 +367,50 @@ html.has-tape .ptr { display: block; }
   .ch-art .a-loop { animation: a-sway 3.4s ease-in-out infinite; }
 }
 
-/* ---------- Feature cards on phones: show that the row swipes (5 Dec) ---------- */
-/* a label with a nudging arrow, a fade on the right edge, and a line that fills as you swipe */
+/* ---------- Feature cards on phones and tablets: a stack of cards (5 Dec) ---------- */
+/* Under 1000 px the cards stand in one column. Each one sticks near the top of the screen and
+   the next card slides up over it, so they pile up like a stack, each peeking out 10 px.
+   The covered card shrinks back a little (scroll-driven, only when motion is allowed). No script. */
 .sec-head .swipe-hint { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 16px; font-weight: 700; color: var(--purple); }
 .swipe-hint svg { flex: none; }
 @keyframes nudge { 0%, 55%, 100% { transform: translateX(0); } 70% { transform: translateX(6px); } 85% { transform: translateX(0); } }
-.hs-window { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
-@media (max-width: 999px) { .card { width: min(70vw, 330px); } }
-.swipe-bar { display: none; }
-@supports (animation-timeline: scroll()) {
-  .features { timeline-scope: --cards; }
-  .hs-track { scroll-timeline: --cards x; }
-  .swipe-bar { display: block; position: relative; height: 2px; margin: 18px 0 0; background: var(--line); }
-  .swipe-bar span { position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: grow-bar linear both; animation-timeline: --cards; }
-  @keyframes grow-bar { from { transform: scaleX(.12); } to { transform: scaleX(1); } }
-}
 @media (prefers-reduced-motion: no-preference) { .swipe-hint svg { animation: nudge 2.4s ease-in-out infinite; } }
-/* desktop with the sideways scroll: the cue is not needed */
-@media (min-width: 1000px) {
+@media (max-width: 999px) {
+  .sec-head .swipe-hint { display: none; }
+  .hs-window { overflow: visible; }
+  .hs-track { display: block; overflow: visible; scroll-snap-type: none; padding: 32px 0 0; }
+  .card {
+    position: sticky; top: calc(20px + var(--i) * 10px);
+    width: auto; max-width: 520px; margin: 0 auto 28px; padding: 14px 0 22px;
+    background: var(--white); border-top: 1px solid var(--ink); transform-origin: 50% 0;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card-shot { aspect-ratio: auto; height: min(48svh, 440px); }
+  .card-shot .device { width: calc(min(48svh, 440px) * .5); transform: translateY(12%); }
+  .card h3 { margin-top: 14px; }
+  .card:nth-child(1) { --i: 0; } .card:nth-child(2) { --i: 1; } .card:nth-child(3) { --i: 2; } .card:nth-child(4) { --i: 3; } .card:nth-child(5) { --i: 4; }
+  .card:nth-child(6) { --i: 5; } .card:nth-child(7) { --i: 6; } .card:nth-child(8) { --i: 7; } .card:nth-child(9) { --i: 8; } .card:nth-child(10) { --i: 9; }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .sec-head .swipe-hint, .swipe-bar { display: none; }
+      .hs-track { timeline-scope: --k2, --k3, --k4, --k5, --k6, --k7, --k8, --k9, --k10; }
+      .card:nth-child(2) { view-timeline-name: --k2; } .card:nth-child(3) { view-timeline-name: --k3; } .card:nth-child(4) { view-timeline-name: --k4; }
+      .card:nth-child(5) { view-timeline-name: --k5; } .card:nth-child(6) { view-timeline-name: --k6; } .card:nth-child(7) { view-timeline-name: --k7; }
+      .card:nth-child(8) { view-timeline-name: --k8; } .card:nth-child(9) { view-timeline-name: --k9; } .card:nth-child(10) { view-timeline-name: --k10; }
+      /* each card shrinks back while the next one slides over it */
+      .card:not(:last-child) { animation: stack-back linear both; animation-range: entry 0% entry 100%; }
+      .card:nth-child(1) { animation-timeline: --k2; } .card:nth-child(2) { animation-timeline: --k3; } .card:nth-child(3) { animation-timeline: --k4; }
+      .card:nth-child(4) { animation-timeline: --k5; } .card:nth-child(5) { animation-timeline: --k6; } .card:nth-child(6) { animation-timeline: --k7; }
+      .card:nth-child(7) { animation-timeline: --k8; } .card:nth-child(8) { animation-timeline: --k9; } .card:nth-child(9) { animation-timeline: --k10; }
+      @keyframes stack-back { from { transform: scale(1); } to { transform: scale(.93); } }
+    }
+  }
+}
+/* desktop without the sideways scroll (older browsers, reduced motion): a swipe row with a cue */
+@media (min-width: 1000px) {
+  .hs-window { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sec-head .swipe-hint { display: none; }
       .hs-window { -webkit-mask-image: none; mask-image: none; }
     }
   }
