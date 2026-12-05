@@ -459,3 +459,28 @@ html.has-tape .ptr { display: block; }
     @keyframes to-top-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
   }
 }
+
+/* ---------- Reminders card (5 Dec): the morning reminders drop onto the phone, like a lightbox ---------- */
+/* The Calendar screen dims and two Sewzy notifications (the app's real 8:00 AM reminders) slide down from the
+   status bar, one after the other, then fade and start again. Sized in cqw so they scale with the phone. */
+.has-notif { container-type: inline-size; }
+.notif-layer {
+  position: absolute; inset: 8px; border-radius: 27px; overflow: hidden;
+  display: flex; flex-direction: column; gap: 2.6cqw; padding: 13cqw 3.6cqw 0;
+  background: rgba(22, 19, 31, 0.5);
+}
+.notif { background: var(--white); border-radius: 5cqw; padding: 3cqw 4cqw 3.4cqw; box-shadow: 0 1.5cqw 5cqw rgba(0, 0, 0, 0.28); }
+.notif p { margin: 0; }
+.notif .n-app { display: flex; align-items: center; gap: 1.8cqw; font-size: 3.4cqw; line-height: 1.2; color: #4A4458; }
+.notif .n-app img { width: 4.6cqw; height: 4.6cqw; border-radius: 1.2cqw; }
+.notif .n-app span { margin-left: auto; }
+.notif .n-t { margin-top: 1.4cqw; font-size: 4.4cqw; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.notif .n-b { margin-top: .6cqw; font-size: 3.6cqw; line-height: 1.3; color: #4A4458; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: no-preference) {
+  .notif-layer { animation: notif-dim 9s ease-in-out infinite; }
+  .notif { animation: notif-drop 9s cubic-bezier(.2, .8, .2, 1) infinite; }
+  .notif.n2 { animation-name: notif-drop-2; }
+}
+@keyframes notif-dim { 0%, 4% { background-color: rgba(22, 19, 31, 0); } 12%, 86% { background-color: rgba(22, 19, 31, 0.5); } 96%, 100% { background-color: rgba(22, 19, 31, 0); } }
+@keyframes notif-drop { 0%, 8% { opacity: 0; transform: translateY(-160%); } 18%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes notif-drop-2 { 0%, 22% { opacity: 0; transform: translateY(-260%); } 32%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
