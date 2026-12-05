@@ -387,7 +387,7 @@ html.has-tape .ptr { display: block; }
 @media (min-width: 1000px) {
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .swipe-hint, .swipe-bar { display: none; }
+      .sec-head .swipe-hint, .swipe-bar { display: none; }
       .hs-window { -webkit-mask-image: none; mask-image: none; }
     }
   }
